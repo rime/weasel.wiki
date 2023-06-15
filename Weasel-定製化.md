@@ -1,6 +1,6 @@
 若要定製 Weasel 的使用體驗（外觀、 Weasel 獨有的行為等），請於用户目錄新建 `weasel.custom.yaml` 。
 
-Weasel 還有更多可以定製的行為，如下是一個完整的 Weasel 功能列表與其詳細説明：
+Weasel 還有更多可以定製的行為，如下是一個完整的 Weasel 功能列表與其詳細説明。
 
 ## 樣式（style）
 
@@ -30,19 +30,17 @@ style:
 
 你可以分別指定全局字符，標籤字符和註釋字符的字體。每個字體條目都支持同時指定多個字體，字體間之間用逗號分隔。當某個字符用首位字體無法呈現時，會順位使用第二個指定的字體呈現，以此類推。指定字體的格式為：
 
-```
-字體1[:起始碼位:結束碼位:字重:字形][,字體2 ...]
-```
+`字體1[:起始碼位:結束碼位:字重:字形][,字體2 ...]`
 
 例如：
 
-```
+```yaml
 font_face: "Segoe UI Emoji:80, LXGW Wenkai Narrow"
 ```
 
 以上代碼為全局字符設定了兩個字體：Segoe UI Emoji 和 LXGW Wenkai Narrow。譬如，小狼毫需要顯示字符 `😄`，該字符可以用第一個指定的字體 Segoe UI Emoji 顯示，因而 `😄` 便會使用該字體；當小狼毫需要顯示字符 `笑` 時，該字符不可以用字體 Segoe UI Emoji 顯示，小狼毫便會用 LXGW Wenkai Narrow 字體顯示該字符。又如：
 
-```
+```yaml
 label_font_face: Segoe UI Emoji:20:39:bold:italic, Noto Color Emoji SVG:80, Arial:600:6ff
 ```
 
@@ -72,7 +70,7 @@ style:
 | `vertical_text_with_wrap` | bool               | 豎排自動換行                 |
 | `vertical_text_left_to_right` | bool               | 豎排輸入窗口在上方時倒序排列 |
 
-效果预览：
+效果預覽：
 
 `horizontal: false`
 
@@ -100,9 +98,9 @@ style:
 | `inline_preedit` | bool                                                         | 是否在行內顯示預編輯區 |
 | `preedit_type`   | composition（編碼）； preview（高亮候選）；preview_all（全部候選） | 預編輯區顯示內容       |
 
-效果预览：
+效果預覽：
 
-`inline_preedit: false`；`preedit_type: composition`（默认）
+`inline_preedit: false`；`preedit_type: composition`（默認）
 
 ![image](https://github.com/rime/weasel/assets/76689045/47032dce-b90c-4797-9497-a88a593107c8)
 
@@ -195,7 +193,7 @@ style:
 
 在此處指定所用的配色方案名稱。你也可以使用小狼毫「輸入法設定」功能指定配色方案。
 
-> 此处指定的是适用于所有方案的配色，其优先级低于在特定输入方案中定义的 'style/color_schemes'：<br>例如，在 `weasel.custom.yaml` 指定 `"style/color_schemes": google`；同时在 `98wubi.schema.custom.yaml` 中指定 `"style/color_schemes": youtube`。当使用其他方案时，配色为 google，当切换为 98wubi 输入方案时，配色仍将会是 youtube。
+> 此處指定的是適用於所有方案的配色，其優先級低於在特定輸入方案中定義的 'style/color_schemes'。例如，在 `weasel.custom.yaml` 指定 `"style/color_schemes": google`；同時在 `98wubi.schema.custom.yaml` 中指定 `"style/color_schemes": youtube`。當使用其他方案時，配色為 google，當切換為 98wubi 輸入方案時，配色仍將會是 youtube。
 
 ## 預定義配色方案（preset_color_schemes）
 
@@ -287,7 +285,7 @@ app_options:
 patch:
   app_options:
     taskmgr.exe: {ascii_mode: true}
-   	keypirinha.exe: {ascii_mode: false}
+    keypirinha.exe: {ascii_mode: false}
 ```
 
 ## 示例
