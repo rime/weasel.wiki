@@ -67,10 +67,24 @@ style:
 | ----------------------------- | ------------------ | ------------------------------------ |
 | `fullscreen`                  | bool（`true`; `false`) | 是否全屏顯示窗口                   |
 | `horizontal`                  | bool               | 是否橫向顯示窗口                   |
-| `vertical_text`               | bool               | 豎直佈局                             |
-| `vertical_text_left_to_right` | bool               | 從左到右豎直排列                     |
-| `vertical_text_left_to_right` | bool               | 豎直排列下，自動換行                 |
-| `vertical_text_left_to_right` | bool               | 豎直佈局下，輸入窗口在上方時倒序排列 |
+| `vertical_text`               | bool               | 豎排佈局                             |
+| `vertical_text_left_to_right` | bool               | 從左到右豎排                    |
+| `vertical_text_left_to_right` | bool               | 豎排自動換行                 |
+| `vertical_text_left_to_right` | bool               | 豎排輸入窗口在上方時倒序排列 |
+
+效果预览：
+
+`horizontal: false`
+
+![image](https://github.com/rime/weasel/assets/76689045/58ff8d99-3c48-4910-9d1c-e1d0c339543a)
+
+`horizontal: true`
+
+![image](https://github.com/rime/weasel/assets/76689045/85f5034e-942b-43c1-9d74-26ab99db73ac)
+
+`vertical_text: true`
+
+![image](https://github.com/rime/weasel/assets/76689045/63864a8a-5b58-4f11-9dc0-6c1d7000ebca)
 
 ### 預編輯區（preedit）
 
