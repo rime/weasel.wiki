@@ -1,4 +1,4 @@
-若要定製 Weasel 的使用體驗（外觀、 Weasel 獨有的行爲等），請於用戶目錄新建 `weasel.custom.yaml` 。
+若要定製 Weasel 的使用體驗（外觀、 Weasel 獨有的行為等），請於用户目錄新建 `weasel.custom.yaml` 。
 
 一個定製文件的例子如下：
 
@@ -7,7 +7,7 @@ patch:
   style:
     display_tray_icon: false
     enhanced_position: false
-    font_face: "微软雅黑"
+    font_face: "微軟雅黑"
     font_point: 14
     horizontal: true
     inline_preedit: true
@@ -43,75 +43,180 @@ patch:
       hilited_candidate_back_color: 0xD75A22
 ```
 
-Weasel 還有更多可以定製的行爲，如下是一個完整的 Weasel 功能列表與其說明：
+Weasel 還有更多可以定製的行為，如下是一個完整的 Weasel 功能列表與其詳細説明：
+
+## 樣式（style）
+
+`style` 節點下的選項控制小狼毫的各種呈現效果，如候選框位置、圓角、字體、佈局等。
+
+### 字體（font）
 
 ```yaml
-# style 選項
-# refer：<https://github.com/rime/weasel/blob/master/RimeWithWeasel/RimeWithWeasel.cpp>
-# Update at：2023.06.15
-# Weasel 版本：15.0 
-# Commit: 15f94f76967
+# weasel.yaml
 style:
-  # 字體設定
-  # 字體1[:起始碼位:結束碼位:字重:字形][,字體2 ...]，例如：
-  # "Segoe UI Emoji:20:39:bold:italic, Noto Color Emoji SVG:80, Arial:600:6ff, Segoe UI Emoji:80, LXGW Wenkai Narrow"
-  # 字體會依次 fallback
-  font_face: "Segoe UI Emoji:1f600, Microsoft YaHei" # 默認字體。為了保證部分 emoji 能正常顯示，建議將 emoji 字體放在首位，並指定起始碼位防止影響其他字符。refer <https://github.com/rime/weasel/issues/932>
-  label_font_face: "Microsoft YaHei" # 標籤字體
-  comment_font_face: "Microsoft YaHei" # 註釋字體
-  font_point: 14 # 默認字體大小
-  label_font_point: 14 # 標籤字體大小，不設定 fallback 到 font_point
-  comment_font_point: 14 # 註釋字體大小，不設定 fallback 到 font_point
+  font_face: "Segoe UI Emoji:1f600, Microsoft YaHei"
+  label_font_face: "Microsoft YaHei" 
+  comment_font_face: "Microsoft YaHei"
+  font_point: 14
+  label_font_point: 14 
+  comment_font_point: 14
+```
 
+| 選項                 | 值             | 説明     |
+| -------------------- | -------------- | -------- |
+| `font_face`          | 字體1,字體2... | 全局字體 |
+| `label_font_face`    | 字體1,字體2... | 標籤字體 |
+| `comment_font_face`  | 字體1,字體2... | 註釋字體 |
+| `font_point`         | integer        | 全局字號 |
+| `abel_font_point`    | integer        | 標籤字號 |
+| `comment_font_point` | integer        | 註釋字號 |
+
+你可以分別指定全局字符，標籤字符和註釋字符的字體。每個字體條目都支持同時指定多個字體，字體間之間用逗號分隔。當某個字符用首位字體無法呈現時，會順位使用第二個指定的字體呈現，以此類推。指定字體的格式為：
+
+```
+字體1[:起始碼位:結束碼位:字重:字形][,字體2 ...]
+```
+
+例如：
+
+```
+font_face: "Segoe UI Emoji:80, LXGW Wenkai Narrow"
+```
+
+以上代碼為全局字符設定了兩個字體：Segoe UI Emoji 和 LXGW Wenkai Narrow。譬如，小狼毫需要顯示字符 `😄`，該字符可以用第一個指定的字體 Segoe UI Emoji 顯示，因而 `😄` 便會使用該字體；當小狼毫需要顯示字符 `笑` 時，該字符不可以用字體 Segoe UI Emoji 顯示，小狼毫便會用 LXGW Wenkai Narrow 字體顯示該字符。又如：
+
+```
+label_font_face: Segoe UI Emoji:20:39:bold:italic, Noto Color Emoji SVG:80, Arial:600:6ff, Segoe UI Emoji:80, LXGW Wenkai Narrow
+```
+
+關於字體設定更加詳細的解釋，可以參看 Wiki 中的 [字體設定](字體設定.md) 頁面。
+
+> 為了保證部分 emoji 能正常顯示，建議將 emoji 字體放在首位，並指定起始碼位防止影響其他字符。<https://github.com/rime/weasel/issues/932>
+
+### 窗口
+
+```yaml
+# weasel.yaml
+style:
+  fullscreen: false 
+  horizontal: false
+  vertical_text: false
+  vertical_text_left_to_right: false
+  vertical_text_with_wrap: false
+  vertical_auto_reverse: false
+```
+
+| 選項                          | 值                 | 説明                                 |
+| ----------------------------- | ------------------ | ------------------------------------ |
+| `fullscreen`                  | bool（true; false) | 是否全屏顯示候選窗                   |
+| `horizontal`                  | bool               | 是否橫向顯示候選窗                   |
+| `vertical_text`               | bool               | 豎直佈局                             |
+| `vertical_text_left_to_right` | bool               | 從左到右豎直排列                     |
+| `vertical_text_left_to_right` | bool               | 豎直排列下，自動換行                 |
+| `vertical_text_left_to_right` | bool               | 豎直佈局下，輸入窗口在上方時倒序排列 |
+
+### 預編輯區（preedit）
+
+```yaml
+# weasel.yaml
+style:
   inline_preedit: false # 行內顯示預編輯區：true；false
   preedit_type: composition # 預編輯區內容：composition（編碼）； preview（高亮候選）；preview_all（全部候選）
+```
 
-  # 佈局設定，同樣可以在 layout 的 type 下指定
-  fullscreen: false # 全屏排列：true；false
-  horizontal: false # 橫向排列：true；false
-  vertical_text: false # 豎直排列：true；false
-  vertical_text_left_to_right: false # 豎直排列下從左到右：true；false
-  vertical_text_with_wrap: false # 豎直排列下，自動換行：true；false
-  vertical_auto_reverse: false # 豎直佈局下，輸入窗口在上方時倒序排列：true；false
+| 選項             | 值                                                           | 説明                   |
+| ---------------- | ------------------------------------------------------------ | ---------------------- |
+| `inline_preedit` | bool                                                         | 是否在行內顯示預編輯區 |
+| `preedit_type`   | composition（編碼）； preview（高亮候選）；preview_all（全部候選） | 預編輯區顯示內容       |
 
-  label_format: "%s." # 標籤字符：%s. 效果為 1. 2. 3. ....
-  mark_text: "" # 高亮字符，顯示在選中的候選標籤前
-  ascii_tip_follow_cursor: false # 切換 ASCII 模式時，圖標跟隨光標
-  enhanced_position: false # 無法定位候選框時，在窗口窗口左上角顯示候選框：true；false
-  display_tray_icon: false # 托盤顯示獨立於語言欄的額外圖標：true；false
-  antialias_mode: default # 次像素反鋸齒設定：default；force_dword；cleartype；grayscale；aliased
+### 其他選項
 
+```yaml
+style:
+  label_format: "%s."
+  mark_text: ""
+  ascii_tip_follow_cursor: false
+  enhanced_position: false
+  display_tray_icon: false
+  antialias_mode: default
+```
+
+| 選項                      | 值                                                  | 説明                                        |
+| ------------------------- | --------------------------------------------------- | ------------------------------------------- |
+| `label_format`            | string                                              | 標籤字符，例如 `%s.` 的效果為 1. 2. 3. .... |
+| `mark_text`               | string                                              | 高亮標記字符，顯示在選中的候選標籤前        |
+| `ascii_tip_follow_cursor` | bool                                                | 切換 ASCII 模式時，提示圖標跟隨光標         |
+| `enhanced_position`       | bool                                                | 無法定位候選框時，在窗口左上角顯示候選框    |
+| `display_tray_icon`       | bool                                                | 託盤顯示獨立於語言欄的額外圖標              |
+| `antialias_mode`          | default；force_dword；cleartype；grayscale；aliased | 次像素反鋸齒設定                            |
+
+### 佈局（layout）
+
+以下選項在 `style/layout:` 中：
+
+```yaml
+# weasel.yaml
+style:
   layout:
-    align_type: center # 對齊：top ; center ; bottom
-    max_height: 0 # 候選框最大高度
-    max_width: 0 # 候選框最大寬度，超過會摺疊
-    min_height: 0 # 最小高度
+    align_type: center
+    max_height: 0
+    max_width: 0
+    min_height: 0
     min_width: 160
-    type: horizontal # horizontal（橫向）；vertical（豎直） ; vertical_text（文本豎直） ; vertical+fullscreen（豎向全屏） ; horizontal+fullscreen（橫向全拼）
-    border_width: 3 # 邊框寬度，又名 border
-    margin_x: 12 # 元素偏離候選邊框 X 軸距離；為負值時，不顯示候選框
-    margin_y: 12 # 元素偏離候選邊框 Y 軸距離；為負值時，不顯示候選框
-    spacing: 10 # 默認間隙
-    candidate_spacing: 5 # 候選項之間的間隔
-    hilite_spacing: 4 # 候選和標籤的間隔
-    hilite_padding: 2 # 高亮區域和邊框的間隔。當值 ≥ margin 的值時，高亮顏色會覆蓋整個選中的候選區域，實現「天圓地方」的效果。參考文件末的配置
-    shadow_offset_x: 4 # 陰影偏離和圓角大小
+    type: horizontal
+    border_width: 3
+    margin_x: 12
+    margin_y: 12
+    spacing: 10
+    candidate_spacing: 5
+    hilite_spacing: 4
+    hilite_padding: 2
+    shadow_offset_x: 4
     shadow_offset_y: 4
     shadow_radius: 0
-    corner_radius: 4 # 候選框圓角
-    round_corner: 4  # 高亮區域圓角；又名 hilited_corner_radius
+    corner_radius: 4
+    round_corner: 4
+```
 
+| 選項                                  | 值                                                           | 説明                                           |
+| ------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------- |
+| `align_type`                          | top ; center ; bottom                                        | 對齊規則                                       |
+| `max_height` & `max_width`            | integer                                                      | 候選框最大高度、寬度。超過設定值會嘗試自動摺疊 |
+| `min_height` & `min_width`            | integer                                                      | 候選框最小高度、寬度                           |
+| `type`                                | `horizontal`（橫向）；`vertical`（豎直） ; `vertical_text`（文本豎直） ; `vertical+fullscreen`（豎向全屏） ; `horizontal+fullscreen`（橫向全拼） | 佈局類型；功能近似 style 下的窗口控制選項      |
+| `border_width`                        | integer                                                      | 邊框寬度，別名 `border`                        |
+| `margin_x` & `margin_y`               | integer                                                      | 元素偏離候選邊框 X 和 Y 軸的距離               |
+| `spacing`                             | integer                                                      | 默認間隙                                       |
+| `candidate_spacing`                   | integer                                                      | 候選項之間的間隔                               |
+| `hilite_spacing`                      | integer                                                      | 候選和標籤的間隔                               |
+| `hilite_padding`                      | integer                                                      | 高亮區域和邊框的間隔                           |
+| `shadow_offset_x` & `shadow_offset_y` | integer                                                      | 陰影繪製的偏離距離                             |
+| `shadow_radius`                       | integer                                                      | 陰影圓角                                       |
+| `corner_radius`                       | integer                                                      | 窗口圓角                                       |
+| `round_corner`                        | integer                                                      | 高亮區域圓角，別名 `hilited_corner_radius`     |
 
-# 全部 color_schemes 選項，點擊小狼毫「輸入法設定」可以預覽皮膚效果
-# 在小狼毫用户目錄新建 preview 文件夾，將自定義皮膚的截圖重命名為 color_scheme_<name>.png 放入此文件夾，可以在「輸入法設定」中看到自定義皮膚效果
+當 `hilite_padding` 的值 ≥ `margin_x` 和 `margin_y` 的值時，高亮顏色會覆蓋整個選中的候選區域，呈現「天圓地方」的效果。
 
+### 配色方案（color_schemes）
+
+```yaml
+style:
+  color_schemes: <scheme_name>
+```
+
+在此處指定所用的配色方案名稱。你也可以使用小狼毫「輸入法設定」功能指定配色方案。
+
+## 預定義配色方案（preset_color_schemes）
+
+```yaml
+# weasel.yaml
 preset_color_schemes:
-  scheme_name: # 需要在 `style/color_schema` 指定的值
+  scheme_name:
     name: # 方案設置中顯示的配色名稱
     author:
     color_format: # 顏色格式：argb；rgba
     # 默認
-    back_color: # 背景
+    back_color: # 背景顏色
     border_color: # 邊框
     comment_text_color: # 註釋
     label_color: # 標籤
@@ -138,11 +243,59 @@ preset_color_schemes:
     nextpage_color:
     prevpage_color:
 
+```
 
-# 為特定的應用單獨設定選項
+`preset_color_schemes` 節點下的 `scheme_name` 是該配色方案的真實名稱，用於配置文件中指定方案。`scheme_name` 節點下的 `name` 為該方案的顯示名稱，用在小狼毫「輸入法設定」界面中。
+
+示例配色方案：
+
+```yaml
+# weasel.custom.yaml
+patch:
+    "preset_color_schemes/NordLight":
+        author: Mirtle
+        color_format: rgba
+        back_color: 0xECEFF4
+        border_color: 0xECEFF4
+        candidate_back_color: 0xECEFF4
+        candidate_text_color: 0x2E3440
+        comment_text_color: 0xD08770
+        hilited_back_color: 0xEBCB8B
+        hilited_candidate_back_color: 0x8FBCBB
+        hilited_candidate_text_color: 0x2E3440
+        hilited_comment_text_color: 0xBF616A
+        hilited_label_color: 0x2E3440c8
+        hilited_mark_color: 0xBF616A
+        hilited_text_color: 0x000000
+        label_color: 0x2E3440b4
+        name: "Nord 淺色/ Nord light"
+        text_color: 0x2E3440
+```
+
+點擊小狼毫「輸入法設定」可以預覽各種配色方案效果。想要自定義的配色方案在「輸入法設定」中顯示，可以：
+
+1. 在小狼毫用户目錄新建 preview 文件夾；
+2. 為將自定義配色方案創建截圖，推薦尺寸為寬:高 = 155:216；
+3. 將自定義皮膚的截圖重命名為 color_scheme_<name>.png 放入此文件夾。比如説，在上面的例子中我需要將截圖命名為 `color_scheme_NordLight.png`。
+
+## 應用設置（app_options）
+
+```yaml
+# weasel.yaml
 app_options:
-  appname.exe: # 帶 .exe 的進程名，全小寫
+  appname1.exe:
     ascii_mode: true # 英文模式
   appname2.exe:
     ascii_mode: false # 非英文模式
 ```
+
+`app_options` 下子節點填入應用的小寫進程名，如 `notepad.exe`、`winword.exe` 等，以下配置設定打開任務管理器時，ASCII 模式打開，打開 Keypirinha 時，ASCII 模式關閉：
+
+```yaml
+# weasel.custom.yaml
+patch:
+  app_options:
+    taskmgr.exe: {ascii_mode: true}
+   	keypirinha.exe: {ascii_mode: false}
+```
+
