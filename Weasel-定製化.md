@@ -69,7 +69,7 @@ style:
 | `horizontal`                  | bool               | 是否橫向顯示窗口                   |
 | `vertical_text`               | bool               | 豎排佈局                             |
 | `vertical_text_left_to_right` | bool               | 從左到右豎排                    |
-| `vertical_text_left_to_right` | bool               | 豎排自動換行                 |
+| `vertical_text_with_wrap` | bool               | 豎排自動換行                 |
 | `vertical_text_left_to_right` | bool               | 豎排輸入窗口在上方時倒序排列 |
 
 效果预览：
@@ -82,7 +82,7 @@ style:
 
 ![image](https://github.com/rime/weasel/assets/76689045/85f5034e-942b-43c1-9d74-26ab99db73ac)
 
-`vertical_text: true`
+`vertical_text: true`；`vertical_text_left_to_right: true`
 
 ![image](https://github.com/rime/weasel/assets/76689045/63864a8a-5b58-4f11-9dc0-6c1d7000ebca)
 
@@ -99,6 +99,24 @@ style:
 | ---------------- | ------------------------------------------------------------ | ---------------------- |
 | `inline_preedit` | bool                                                         | 是否在行內顯示預編輯區 |
 | `preedit_type`   | composition（編碼）； preview（高亮候選）；preview_all（全部候選） | 預編輯區顯示內容       |
+
+效果预览：
+
+`inline_preedit: false`；`preedit_type: composition`（默认）
+
+![image](https://github.com/rime/weasel/assets/76689045/47032dce-b90c-4797-9497-a88a593107c8)
+
+`inline_preedit: false`；`preedit_type: preview`
+
+![image](https://github.com/rime/weasel/assets/76689045/0918c171-68bb-469d-8d14-3f1ed0f019a0)
+
+`inline_preedit: true`；`preedit_type: composition`
+
+![image](https://github.com/rime/weasel/assets/76689045/cc2b14b5-ff43-4f33-82a4-497b58e77df8)
+
+`inline_preedit: true`；`preedit_type: preview_all` ; `margin_x: -1`；`margin_y: -1`
+
+![image](https://github.com/rime/weasel/assets/76689045/81732801-d634-4419-b8ef-d4650020ded8)
 
 ### 其他選項
 
@@ -176,6 +194,8 @@ style:
 ```
 
 在此處指定所用的配色方案名稱。你也可以使用小狼毫「輸入法設定」功能指定配色方案。
+
+> 此处指定的是适用于所有方案的配色，其优先级低于在特定输入方案中定义的 'style/color_schemes'：<br>例如，在 `weasel.custom.yaml` 指定 `"style/color_schemes": google`；同时在 `98wubi.schema.custom.yaml` 中指定 `"style/color_schemes": youtube`。当使用其他方案时，配色为 google，当切换为 98wubi 输入方案时，配色仍将会是 youtube。
 
 ## 預定義配色方案（preset_color_schemes）
 
