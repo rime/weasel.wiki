@@ -1,48 +1,5 @@
 若要定製 Weasel 的使用體驗（外觀、 Weasel 獨有的行為等），請於用户目錄新建 `weasel.custom.yaml` 。
 
-一個定製文件的例子如下：
-
-```yaml
-patch:
-  style:
-    display_tray_icon: false
-    enhanced_position: false
-    font_face: "微軟雅黑"
-    font_point: 14
-    horizontal: true
-    inline_preedit: true
-    preedit_type: composition
-    layout:
-      min_width: 9
-      min_height: 9
-      border: 3
-      border_width: 2
-      margin_x: 5
-      margin_y: 6
-      spacing: 6
-      candidate_spacing: 5
-      hilite_spacing: 10
-      hilite_padding: 2
-      corner_radius: 10
-      round_corner: 5
-      shadow_radius: 5
-      shadow_offset_x: 3
-      shadow_offset_y: 3
-    color_scheme: sdlight
-
-  preset_color_schemes:
-    sdlight:
-      name: "Simple Design Light"
-      text_color: 0x424242
-      back_color: 0xFFFFFF
-      border_color: 0x00FFFFFF
-      shadow_color: 0xAA000000
-      hilited_text_color: 0x999999
-      hilited_back_color: 0xD75A22
-      hilited_candidate_text_color: 0xFFFFFF
-      hilited_candidate_back_color: 0xD75A22
-```
-
 Weasel 還有更多可以定製的行為，如下是一個完整的 Weasel 功能列表與其詳細説明：
 
 ## 樣式（style）
@@ -67,7 +24,7 @@ style:
 | `font_face`          | 字體1,字體2... | 全局字體 |
 | `label_font_face`    | 字體1,字體2... | 標籤字體 |
 | `comment_font_face`  | 字體1,字體2... | 註釋字體 |
-| `font_point`         | integer        | 全局字號 |
+| `font_point`         | integer( `14`, `28` ...)       | 全局字號 |
 | `abel_font_point`    | integer        | 標籤字號 |
 | `comment_font_point` | integer        | 註釋字號 |
 
@@ -86,7 +43,7 @@ font_face: "Segoe UI Emoji:80, LXGW Wenkai Narrow"
 以上代碼為全局字符設定了兩個字體：Segoe UI Emoji 和 LXGW Wenkai Narrow。譬如，小狼毫需要顯示字符 `😄`，該字符可以用第一個指定的字體 Segoe UI Emoji 顯示，因而 `😄` 便會使用該字體；當小狼毫需要顯示字符 `笑` 時，該字符不可以用字體 Segoe UI Emoji 顯示，小狼毫便會用 LXGW Wenkai Narrow 字體顯示該字符。又如：
 
 ```
-label_font_face: Segoe UI Emoji:20:39:bold:italic, Noto Color Emoji SVG:80, Arial:600:6ff, Segoe UI Emoji:80, LXGW Wenkai Narrow
+label_font_face: Segoe UI Emoji:20:39:bold:italic, Noto Color Emoji SVG:80, Arial:600:6ff
 ```
 
 關於字體設定更加詳細的解釋，可以參看 Wiki 中的 [字體設定](字體設定) 頁面。
@@ -108,8 +65,8 @@ style:
 
 | 選項                          | 值                 | 説明                                 |
 | ----------------------------- | ------------------ | ------------------------------------ |
-| `fullscreen`                  | bool（true; false) | 是否全屏顯示候選窗                   |
-| `horizontal`                  | bool               | 是否橫向顯示候選窗                   |
+| `fullscreen`                  | bool（`true`; `false`) | 是否全屏顯示窗口                   |
+| `horizontal`                  | bool               | 是否橫向顯示窗口                   |
 | `vertical_text`               | bool               | 豎直佈局                             |
 | `vertical_text_left_to_right` | bool               | 從左到右豎直排列                     |
 | `vertical_text_left_to_right` | bool               | 豎直排列下，自動換行                 |
@@ -276,7 +233,7 @@ patch:
 
 1. 在小狼毫用户目錄新建 preview 文件夾；
 2. 為將自定義配色方案創建截圖，推薦尺寸為寬:高 = 155:216；
-3. 將自定義皮膚的截圖重命名為 color_scheme_<name>.png 放入此文件夾。比如説，在上面的例子中我需要將截圖命名為 `color_scheme_NordLight.png`。
+3. 將自定義皮膚的截圖重命名為 `color_scheme_<scheme_name>.png` 放入此文件夾。比如説，在上面的例子中我需要將截圖命名為 `color_scheme_NordLight.png`。
 
 ## 應用設置（app_options）
 
@@ -289,7 +246,7 @@ app_options:
     ascii_mode: false # 非英文模式
 ```
 
-`app_options` 下子節點填入應用的小寫進程名，如 `notepad.exe`、`winword.exe` 等，以下配置設定打開任務管理器時，ASCII 模式打開，打開 Keypirinha 時，ASCII 模式關閉：
+`app_options` 下子節點填入應用的小寫進程名，如 `notepad.exe`、`winword.exe`。以下配置設定打開任務管理器時，ASCII 模式打開，打開 Keypirinha 時，ASCII 模式關閉：
 
 ```yaml
 # weasel.custom.yaml
@@ -299,3 +256,47 @@ patch:
    	keypirinha.exe: {ascii_mode: false}
 ```
 
+## 示例
+
+一個定製文件的例子如下：
+
+```yaml
+patch:
+  style:
+    display_tray_icon: false
+    enhanced_position: false
+    font_face: "微軟雅黑"
+    font_point: 14
+    horizontal: true
+    inline_preedit: true
+    preedit_type: composition
+    layout:
+      min_width: 9
+      min_height: 9
+      border: 3
+      border_width: 2
+      margin_x: 5
+      margin_y: 6
+      spacing: 6
+      candidate_spacing: 5
+      hilite_spacing: 10
+      hilite_padding: 2
+      corner_radius: 10
+      round_corner: 5
+      shadow_radius: 5
+      shadow_offset_x: 3
+      shadow_offset_y: 3
+    color_scheme: sdlight
+
+  preset_color_schemes:
+    sdlight:
+      name: "Simple Design Light"
+      text_color: 0x424242
+      back_color: 0xFFFFFF
+      border_color: 0x00FFFFFF
+      shadow_color: 0xAA000000
+      hilited_text_color: 0x999999
+      hilited_back_color: 0xD75A22
+      hilited_candidate_text_color: 0xFFFFFF
+      hilited_candidate_back_color: 0xD75A22
+```
