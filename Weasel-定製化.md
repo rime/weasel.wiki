@@ -89,7 +89,7 @@ font_face: "Segoe UI Emoji:80, LXGW Wenkai Narrow"
 label_font_face: Segoe UI Emoji:20:39:bold:italic, Noto Color Emoji SVG:80, Arial:600:6ff, Segoe UI Emoji:80, LXGW Wenkai Narrow
 ```
 
-關於字體設定更加詳細的解釋，可以參看 Wiki 中的 [字體設定](字體設定.md) 頁面。
+關於字體設定更加詳細的解釋，可以參看 Wiki 中的 [字體設定](字體設定) 頁面。
 
 > 為了保證部分 emoji 能正常顯示，建議將 emoji 字體放在首位，並指定起始碼位防止影響其他字符。<https://github.com/rime/weasel/issues/932>
 
