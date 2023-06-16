@@ -173,12 +173,12 @@ style:
 | `type`                                | `horizontal`（橫向）；`vertical`（豎直） ; `vertical_text`（文本豎直） ; `vertical+fullscreen`（豎向全屏） ; `horizontal+fullscreen`（橫向全拼） | 佈局類型；功能近似 style 下的窗口控制選項      |
 | `border_width`                        | integer                                                      | 邊框寬度，別名 `border`                        |
 | `margin_x` & `margin_y`               | integer                                                      | 元素偏離候選邊框 X 和 Y 軸的距離               |
-| `spacing`                             | integer                                                      | 默認間隙                                       |
+| `spacing`                             | integer                                                      | 預編輯區域和候選區域的間隔                                      |
 | `candidate_spacing`                   | integer                                                      | 候選項之間的間隔                               |
 | `hilite_spacing`                      | integer                                                      | 候選和標籤的間隔                               |
 | `hilite_padding`                      | integer                                                      | 高亮區域和邊框的間隔                           |
 | `shadow_offset_x` & `shadow_offset_y` | integer                                                      | 陰影繪製的偏離距離                             |
-| `shadow_radius`                       | integer                                                      | 陰影圓角                                       |
+| `shadow_radius`                       | integer                                                      | 陰影大小                                       |
 | `corner_radius`                       | integer                                                      | 窗口圓角                                       |
 | `round_corner`                        | integer                                                      | 高亮區域圓角，別名 `hilited_corner_radius`     |
 
