@@ -25,7 +25,7 @@ style:
 | `label_font_face`    | 字體1,字體2... | 標籤字體 |
 | `comment_font_face`  | 字體1,字體2... | 註釋字體 |
 | `font_point`         | integer( `14`, `28` ...)       | 全局字號 |
-| `abel_font_point`    | integer        | 標籤字號 |
+| `label_font_point`    | integer        | 標籤字號 |
 | `comment_font_point` | integer        | 註釋字號 |
 
 你可以分別指定全局字符，標籤字符和註釋字符的字體。每個字體條目都支持同時指定多個字體，字體間之間用逗號分隔。當某個字符用首位字體無法呈現時，會順位使用第二個指定的字體呈現，以此類推。指定字體的格式為：
@@ -89,8 +89,8 @@ style:
 ```yaml
 # weasel.yaml
 style:
-  inline_preedit: false # 行內顯示預編輯區：true；false
-  preedit_type: composition # 預編輯區內容：composition（編碼）； preview（高亮候選）；preview_all（全部候選）
+  inline_preedit: false
+  preedit_type: composition
 ```
 
 | 選項             | 值                                                           | 説明                   |
