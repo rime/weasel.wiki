@@ -68,7 +68,7 @@ style:
 | `vertical_text`               | bool               | 豎排佈局                             |
 | `vertical_text_left_to_right` | bool               | 從左到右豎排                    |
 | `vertical_text_with_wrap` | bool               | 豎排自動換行                 |
-| `vertical_text_left_to_right` | bool               | 豎排輸入窗口在上方時倒序排列 |
+| `vertical_auto_reverse` | bool               | 豎排輸入窗口在上方時倒序排列 |
 
 效果預覽：
 
