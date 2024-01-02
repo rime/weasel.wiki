@@ -1,17 +1,135 @@
-若要定製 Weasel 的使用體驗（外觀、 Weasel 獨有的行為等），請於用户目錄新建 `weasel.custom.yaml` 。
+Weasel（小狼毫）是 Rime 输入法引擎的 Windows 平台发行版。您如果需要调整 Rime 的输入方案、快捷键等诸多 Rime 发行版共有的设置，请移步 Rime 主项目 wiki：
 
-Weasel 還有更多可以定製的行為，如下是一個完整的 Weasel 功能列表與其詳細説明。
+- [Rime 定制指南](https://github.com/rime/home/wiki/CustomizationGuide)
 
-## 樣式（style）
+而如果您需要定制 Weasel 的候选窗口布局、字体、颜色等 Weasel 独有的样式或行为，本页面可以提供额外的指导与参考。
 
-`style` 節點下的選項控制小狼毫的各種呈現效果，如候選框位置、圓角、字體、佈局等。
+# 如何定制
 
-### 字體（font）
+> TL;DR：
+>
+> 1. 打开小狼毫用户文件夹，找到 `weasel.custom.yaml` 文件，如果没有，则新建一个；
+> 2. 按特定规则编辑 `weasel.custom.yaml`，记得保存更改；
+> 3. 选择「重新部署」，定制方可生效。
+
+Weasel 的大部分独有行为都由 `weasel.yaml` 文件控制。您可以在 Weasl 安装目录（右键小狼毫图标，选择「程序文件夹」）的 `data` 文件夹中找到一份预置的 `weasel.yaml`。然而直接更改这份文件较为麻烦，并且软件更新会导致更改丢失。
+
+因而，一般推荐以补丁的方式进行自定义。
+
+首先定位到小狼毫用户目录  `%AppData%\Rime`：
+
+- 在开始菜单搜索 `【小狼毫】用户文件夹】`，或者
+- 右键小狼毫图标，选择 `用户文件夹`
+
+找到 `weasel.custom.yaml` 文件，如果没有，请新建一个。用记事本或代码编辑器打开这份文件，其内容大致如下所示：
+
+```yaml
+# weasel.custom.yaml
+customization:
+  distribution_code_name: Weasel
+  distribution_version: 0.15.0.0
+  generator: "Weasel::UIStyleSettings"
+  modified_time: "Tue Jan  2 16:41:48 2024"
+  rime_version: 1.9.0
+patch:
+  "style/color_scheme": aqua
+```
+
+如果该文件由您自行创建，请输入下面一行代码：
+
+```yaml
+# weasel.custom.yaml
+patch:
+```
+
+自定义条目都要写在 `patch` 节点下。但注意，错误的语法会让小狼毫工作异常，乃至于部署失败：如何书写才能被 Rime 认识？核心的规则如下：
+
+```yaml
+
+patch:
+  "一级设定项/二级设定项/三级设定项": 新的设定值
+  "另一个设定项": 新的设定值
+  "再一个设定项": 新的设定值
+  "含列表的设定项/+": 与节点合并的设定值
+```
+
+更详细、高级的定制方法以及注意事项请参考 [Rime 配置文件](https://github.com/rime/home/wiki/Configuration#rime-配置文件) 页面和 [定制指南](https://github.com/rime/home/wiki/CustomizationGuide) 页面。
+
+譬如我希望：
+
+- 修改小狼毫候选窗口的圆角半径为 8，并且
+- 设置系统为深色模式时的配色方案为 `aqua`，以及
+- 将预置的配色方案 `aqua` 的文字颜色修改为 `0xccaa88 `
+
+其他样式不做修改，那幺 `weasel.custom.yaml` 应当为：
+
+```yaml
+# weasel.custom.yaml
+patch:
+  "style/color_theme_dark": aqua
+  "style/layout/round_corner": 8
+  "preset_color_schemes/aqua/text_color": 0xccaa88
+```
+
+又如，我需要同时修改数个 `style` 节点下的条目，但又不想影响其他的设置，我可以这幺写：
+
+```yaml
+# weasel.custom.yaml
+patch:
+  style/+:
+    comment_font_point: 13
+    inline_preedit: true
+    label_format: "%s"
+    candidate_abbreviate_length: 30
+```
+
+修改完毕，并保存后，从菜单选择「重新部署」，才能让定制生效。
+
+> Tips: 您如果认为自定义没有生效或有异常，可以定位到用户文件夹的 `build` 目录，找到生成的 `weasel.yaml`，检查其是否符合预期。
+
+# Weasel.yaml
+
+Weasel 还有更多可以定制的行为，如下是对每一项条目的具体解释
+
+## 通知及全局 ASCII 模式
+
+```yaml
+# weasel.yaml
+show_notifications: true
+show_notifications_time: 1200
+global_ascii: false
+```
+
+| 选项                      | 值              | 说明                                           |
+| ------------------------- | --------------- | ---------------------------------------------- |
+| `show_notifications`      | `true`; `false` | 是否显示状态变化（方案内的开头 option ）的通知 |
+| `show_notifications_time` | integer         | 通知显示的时间，单位 ms                        |
+| `global_ascii`            | `true`; `false` | 切换为 ascii 模式时，是否影响所有窗口          |
+
+## 样式
+
+`style` 节点下的选项控制小狼毫的各种呈现效果，如候选框位置、圆角、字体、布局等。
+
+### 配色方案
+
+```yaml
+style:
+  color_schemes: <scheme_name>
+  color_scheme_dark: <scheme_name>
+```
+
+在此处指定默认配色方案，以及系统为深色模式时，小狼毫所用的配色方案（Windows 10 1809+ 可用）。
+
+你也可以使用小狼毫「输入法设定」功能指定配色方案。
+
+> 此处指定的是适用于所有方案的配色，其优先级低于在特定输入方案中定义的 'style/color_schemes'。例如，在 `weasel.custom.yaml` 指定 `"style/color_schemes": google`；同时在 `98wubi.schema.custom.yaml` 中指定 `"style/color_schemes": youtube`。当使用其他方案时，配色为 google，当切换为 98wubi 输入方案时，配色仍将会是 youtube。
+
+### 字体
 
 ```yaml
 # weasel.yaml
 style:
-  font_face: "Segoe UI Emoji:1f600, Microsoft YaHei"
+  font_face: "Microsoft YaHei"
   label_font_face: "Microsoft YaHei" 
   comment_font_face: "Microsoft YaHei"
   font_point: 14
@@ -19,34 +137,28 @@ style:
   comment_font_point: 14
 ```
 
-| 選項                 | 值             | 説明     |
-| -------------------- | -------------- | -------- |
-| `font_face`          | 字體1,字體2... | 全局字體 |
-| `label_font_face`    | 字體1,字體2... | 標籤字體 |
-| `comment_font_face`  | 字體1,字體2... | 註釋字體 |
-| `font_point`         | integer( `14`, `28` ...)       | 全局字號 |
-| `label_font_point`    | integer        | 標籤字號 |
-| `comment_font_point` | integer        | 註釋字號 |
+| 选项                 | 值                       | 说明     |
+| -------------------- | ------------------------ | -------- |
+| `font_face`          | 字体1,字体2...           | 全局字体 |
+| `label_font_face`    | 字体1,字体2...           | 标签字体 |
+| `comment_font_face`  | 字体1,字体2...           | 注释字体 |
+| `font_point`         | integer( `14`, `28` ...) | 全局字号 |
+| `label_font_point`   | integer                  | 标签字号 |
+| `comment_font_point` | integer                  | 注释字号 |
 
-你可以分別指定全局字符，標籤字符和註釋字符的字體。每個字體條目都支持同時指定多個字體，字體間之間用逗號分隔。當某個字符用首位字體無法呈現時，會順位使用第二個指定的字體呈現，以此類推。指定字體的格式為：
+你可以分别指定全局字符，标签字符和注释字符的字体。每个字体条目都支持同时指定多个字体，字体间之间用逗号分隔。当某个字符用首位字体无法呈现时，会顺位使用第二个指定的字体呈现，以此类推。指定字体的格式为：
 
-`字體1[:起始碼位:結束碼位:字重:字形][,字體2 ...]`
+`字体1[:起始码位:结束码位:字重:字形][,字体2 ...]`
 
 例如：
 
 ```yaml
-font_face: "Segoe UI Emoji:80, LXGW Wenkai Narrow"
+font_face: "Segoe UI Emoji, LXGW Wenkai Narrow"
 ```
 
-以上代碼為全局字符設定了兩個字體：Segoe UI Emoji 和 LXGW Wenkai Narrow。譬如，小狼毫需要顯示字符 `😄`，該字符可以用第一個指定的字體 Segoe UI Emoji 顯示，因而 `😄` 便會使用該字體；當小狼毫需要顯示字符 `笑` 時，該字符不可以用字體 Segoe UI Emoji 顯示，小狼毫便會用 LXGW Wenkai Narrow 字體顯示該字符。又如：
+以上代码为全局字符设定了两个字体：Segoe UI Emoji 和 LXGW Wenkai Narrow。譬如，小狼毫需要显示字符 `😄`，该字符可以用第一个指定的字体 Segoe UI Emoji 显示，因而 `😄` 便会使用该字体；当小狼毫需要显示字符 `笑` 时，该字符不可以用字体 Segoe UI Emoji 显示，小狼毫便会用 LXGW Wenkai Narrow 字体显示该字符。
 
-```yaml
-label_font_face: Segoe UI Emoji:20:39:bold:italic, Noto Color Emoji SVG:80, Arial:600:6ff
-```
-
-關於字體設定更加詳細的解釋，可以參看 Wiki 中的 [字體設定](字體設定) 頁面。
-
-> 為了保證部分 emoji 能正常顯示，建議將 emoji 字體放在首位，並指定起始碼位防止影響其他字符。<https://github.com/rime/weasel/issues/932>
+关于字体设定更加详细的解释，可以参看 Wiki 中的 [字体设定](字体设定) 页面。
 
 ### 窗口
 
@@ -56,21 +168,23 @@ style:
   fullscreen: false 
   horizontal: false
   vertical_text: false
+  # text_orientation: horizontal
   vertical_text_left_to_right: false
   vertical_text_with_wrap: false
   vertical_auto_reverse: false
 ```
 
-| 選項                          | 值                 | 説明                                 |
-| ----------------------------- | ------------------ | ------------------------------------ |
-| `fullscreen`                  | bool（`true`; `false`) | 是否全屏顯示窗口                   |
-| `horizontal`                  | bool               | 是否橫向顯示窗口                   |
-| `vertical_text`               | bool               | 豎排佈局                             |
-| `vertical_text_left_to_right` | bool               | 從左到右豎排                    |
-| `vertical_text_with_wrap` | bool               | 豎排自動換行                 |
-| `vertical_auto_reverse` | bool               | 豎排輸入窗口在上方時倒序排列 |
+| 选项                          | 值                       | 说明                                           |
+| ----------------------------- | ------------------------ | ---------------------------------------------- |
+| `fullscreen`                  | `true`; `false`          | 候选窗口全屏显示                               |
+| `horizontal`                  | `true`; `false`          | 候选项横排                                     |
+| `vertical_text`               | `true`; `false`          | 竖排文本                                       |
+| `text_orientation`            | `horizontal`；`vertical` | 文本排列方向，效果和 `vertical_text` 相同      |
+| `vertical_text_left_to_right` | `true`; `false`          | 竖排方向是否从左到右                           |
+| `vertical_text_with_wrap`     | `true`; `false`          | 文本竖排模式下，自动换行                       |
+| `vertical_auto_reverse`       | `true`; `false`          | 文本竖排模式下，候选窗口位于光标上方时倒序排列 |
 
-效果預覽：
+效果预览：
 
 `horizontal: false`
 
@@ -84,7 +198,7 @@ style:
 
 ![image](https://github.com/rime/weasel/assets/76689045/63864a8a-5b58-4f11-9dc0-6c1d7000ebca)
 
-### 預編輯區（preedit）
+### 预编辑区
 
 ```yaml
 # weasel.yaml
@@ -93,14 +207,14 @@ style:
   preedit_type: composition
 ```
 
-| 選項             | 值                                                           | 説明                   |
+| 选项             | 值                                                           | 说明                   |
 | ---------------- | ------------------------------------------------------------ | ---------------------- |
-| `inline_preedit` | bool                                                         | 是否在行內顯示預編輯區 |
-| `preedit_type`   | composition（編碼）； preview（高亮候選）；preview_all（全部候選） | 預編輯區顯示內容       |
+| `inline_preedit` | `true`; `false`                                              | 是否在行内显示预编辑区 |
+| `preedit_type`   | `composition`（编码）；`preview`（高亮候选）；`preview_all`（全部候选） | 预编辑区显示内容       |
 
-效果預覽：
+效果预览：
 
-`inline_preedit: false`；`preedit_type: composition`（默認）
+`inline_preedit: false`；`preedit_type: composition`（默认）
 
 ![image](https://github.com/rime/weasel/assets/76689045/47032dce-b90c-4797-9497-a88a593107c8)
 
@@ -116,30 +230,38 @@ style:
 
 ![image](https://github.com/rime/weasel/assets/76689045/81732801-d634-4419-b8ef-d4650020ded8)
 
-### 其他選項
+### 其他选项
 
 ```yaml
 style:
-  label_format: "%s."
+ label_format: "%s"
   mark_text: ""
   ascii_tip_follow_cursor: false
   enhanced_position: false
   display_tray_icon: false
   antialias_mode: default
+  candidate_abbreviate_length: 0
+  mouse_hover_ms: 0
+  paging_on_scroll: true
+  click_to_capture: false
 ```
 
-| 選項                      | 值                                                  | 説明                                        |
-| ------------------------- | --------------------------------------------------- | ------------------------------------------- |
-| `label_format`            | string                                              | 標籤字符，例如 `%s.` 的效果為 1. 2. 3. .... |
-| `mark_text`               | string                                              | 高亮標記字符，顯示在選中的候選標籤前        |
-| `ascii_tip_follow_cursor` | bool                                                | 切換 ASCII 模式時，提示圖標跟隨光標         |
-| `enhanced_position`       | bool                                                | 無法定位候選框時，在窗口左上角顯示候選框    |
-| `display_tray_icon`       | bool                                                | 託盤顯示獨立於語言欄的額外圖標              |
-| `antialias_mode`          | default；force_dword；cleartype；grayscale；aliased | 次像素反鋸齒設定                            |
+| 选项                          | 值                                                           | 说明                                                         |
+| ----------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| `label_format`                | string                                                       | 标签字符，例如 `%s.` 的效果为 1. 2. 3. ....                  |
+| `mark_text`                   | string                                                       | 标记字符，显示在选中的候选标签前，需要在配色方案中指定颜色；如该项为空字符串 "" 而配色方案中 hilited_mark_color 非透明色，则显示 Windows 11 输入法风格标记 |
+| `ascii_tip_follow_cursor`     | `true`; `false`                                              | 切换 ASCII 模式时，提示跟随鼠标，而非输入光标                |
+| `enhanced_position`           | `true`; `false`                                              | 无法定位候选框时，在窗口左上角显示候选框                     |
+| `display_tray_icon`           | `true`; `false`                                              | 托盘显示独立于语言栏的额外图标                               |
+| `antialias_mode`              | `default`；`force_dword`；`cleartype`；`grayscale`；`aliased` | 次像素反锯齿设定                                             |
+| `candidate_abbreviate_length` | integer                                                      | 候选项略写，超过此数字则用省略号代替。设置为 0 则不启用此功能 |
+| `mouse_hover_ms`              | integer                                                      | 鼠标悬停选词响应时间（ms），设置为 0 时禁用该功能            |
+| `paging_on_scroll`            | `true`; `false`                                              | 在候选窗口上滑动滚轮的行为：true（翻页）；false （选中下一个候选） |
+| `click_to_capture`            | `true`; `false`                                              | 鼠标点击候选项，创建截图                                     |
 
-### 佈局（layout）
+### 布局
 
-以下選項在 `style/layout:` 中：
+以下选项在 `style/layout:` 中：
 
 ```yaml
 # weasel.yaml
@@ -158,6 +280,8 @@ style:
     candidate_spacing: 5
     hilite_spacing: 4
     hilite_padding: 2
+    # hilite_padding_x: 2
+    # hilite_padding_y: 2
     shadow_offset_x: 4
     shadow_offset_y: 4
     shadow_radius: 0
@@ -165,170 +289,93 @@ style:
     round_corner: 4
 ```
 
-| 選項                                  | 值                                                           | 説明                                           |
-| ------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------- |
-| `align_type`                          | top ; center ; bottom                                        | 對齊規則                                       |
-| `max_height` & `max_width`            | integer                                                      | 候選框最大高度、寬度。超過設定值會嘗試自動摺疊 |
-| `min_height` & `min_width`            | integer                                                      | 候選框最小高度、寬度                           |
-| `type`                                | `horizontal`（橫向）；`vertical`（豎直） ; `vertical_text`（文本豎直） ; `vertical+fullscreen`（豎向全屏） ; `horizontal+fullscreen`（橫向全拼） | 佈局類型；功能近似 style 下的窗口控制選項      |
-| `border_width`                        | integer                                                      | 邊框寬度，別名 `border`                        |
-| `margin_x` & `margin_y`               | integer                                                      | 元素偏離候選邊框 X 和 Y 軸的距離               |
-| `spacing`                             | integer                                                      | 預編輯區域和候選區域的間隔                                      |
-| `candidate_spacing`                   | integer                                                      | 候選項之間的間隔                               |
-| `hilite_spacing`                      | integer                                                      | 候選和標籤的間隔                               |
-| `hilite_padding`                      | integer                                                      | 高亮區域和邊框的間隔                           |
-| `shadow_offset_x` & `shadow_offset_y` | integer                                                      | 陰影繪製的偏離距離                             |
-| `shadow_radius`                       | integer                                                      | 陰影大小                                       |
-| `corner_radius`                       | integer                                                      | 窗口圓角                                       |
-| `round_corner`                        | integer                                                      | 高亮區域圓角，別名 `hilited_corner_radius`     |
+| 选项                                    | 值                                                           | 说明                                                         |
+| --------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| `align_type`                            | `top` ; `center` ; `bottom`                                  | 标签、候选文字、注解文字之间的相对对齐方式                   |
+| `max_height` & `max_width`              | integer                                                      | 候选框最大高度、宽度。超过设定值会尝试自动折叠，设置为 0 不启用此功能 |
+| `min_height` & `min_width`              | integer                                                      | 候选框最小高度、宽度                                         |
+| `type`                                  | `horizontal`（横向）；`vertical`（竖直） ; `vertical_text`（文本竖直） ; `vertical+fullscreen`（竖向全屏） ; `horizontal+fullscreen`（横向全拼） | 布局类型；功能近似 style 下的窗口控制选项                    |
+| `border_width`                          | integer                                                      | 边框宽度，别名 `border`                                      |
+| `margin_x` & `margin_y`                 | integer                                                      | 主体元素和候选框的左右、上下边距，为负值时，不显示候选框     |
+| `spacing`                               | integer                                                      | inline_preedit 为 false 时，编码区域和候选区域的间距         |
+| `candidate_spacing`                     | integer                                                      | 候选项之间的间距                                             |
+| `hilite_spacing`                        | integer                                                      | 候选项和相应标签的间距，候选项与注解文字之间的距离           |
+| `hilite_padding`                        | integer                                                      | 高亮区域和内部文字的间距，影响高亮区域大小                   |
+| `hilite_padding_x` & `hilite_padding_y` | integer                                                      | 高亮区域和内部文字的左右、上下间距，如无特殊指定则依 hilite_padding 设置 |
+| `shadow_radius`                         | integer                                                      | 阴影区域半径，为 0 不显示阴影；需要同时在配色方案中指定非透明的阴影颜色 |
+| `shadow_offset_x` & `shadow_offset_y`   | integer                                                      | 阴影绘制的偏离距离                                           |
+| `corner_radius`                         | integer                                                      | 候选窗口圆角半径                                             |
+| `round_corner`                          | integer                                                      | 候选背景色块圆角半径，别名 `hilited_corner_radius`           |
 
-當 `hilite_padding` 的值 ≥ `margin_x` 和 `margin_y` 的值時，高亮顏色會覆蓋整個選中的候選區域，呈現「天圓地方」的效果。
-
-### 配色方案（color_schemes）
-
-```yaml
-style:
-  color_schemes: <scheme_name>
-```
-
-在此處指定所用的配色方案名稱。你也可以使用小狼毫「輸入法設定」功能指定配色方案。
-
-> 此處指定的是適用於所有方案的配色，其優先級低於在特定輸入方案中定義的 'style/color_schemes'。例如，在 `weasel.custom.yaml` 指定 `"style/color_schemes": google`；同時在 `98wubi.schema.custom.yaml` 中指定 `"style/color_schemes": youtube`。當使用其他方案時，配色為 google，當切換為 98wubi 輸入方案時，配色仍將會是 youtube。
-
-## 預定義配色方案（preset_color_schemes）
+## 预定义配色方案（preset_color_schemes）
 
 ```yaml
 # weasel.yaml
 preset_color_schemes:
-  scheme_name:
-    name: # 方案設置中顯示的配色名稱
-    author:
-    color_format: # 顏色格式：argb；rgba
-    # 默認
-    back_color: # 背景顏色
-    border_color: # 邊框
-    comment_text_color: # 註釋
-    label_color: # 標籤
-    shadow_color: # 陰影
-    text_color: # 文字
-    # 候選區域
-    candidate_back_color:
-    candidate_border_color:
-    candidate_shadow_color:
-    candidate_text_color:
-    # 高亮區域
-    hilited_back_color:
-    hilited_comment_text_color:
-    hilited_label_color:
-    hilited_mark_color:
-    hilited_shadow_color:
-    hilited_text_color:
-    # 高亮的候選區域
-    hilited_candidate_back_color:
-    hilited_candidate_border_color:
-    hilited_candidate_shadow_color:
-    hilited_candidate_text_color:
-    # 翻頁
-    nextpage_color:
-    prevpage_color:
+  aqua:                                           # 在 style/color_schema 指定的配色方案值
+    name: 碧水／Aqua                              # 方案设置中显示的配色名称
+    author: 佛振 <chen.sst@gmail.com>             # 配色作者名称
+    # color_format: abgr                          # 颜色格式：argb；rgba；abgr（默认）
+    text_color: 0x000000                          # 默认文字颜色
+    # comment_text_color: 0x000000                # 注释文字颜色
+    # label_color: 0x000000                       # 标签文字颜色
+    back_color: 0xeceeee                          # 候选窗背景色
+    shadow_color: 0x00000000                      # 候选窗阴影色
+    border_color: 0xe0e0e0                        # 候选窗边框颜色
+    hilited_text_color: 0x000000                  # 编码文字颜色
+    hilited_back_color: 0xd4d4d4                  # 编码背景颜色
+    hilited_shadow_color: 0x00000000              # 编码背景块阴影颜色
+    hilited_candidate_text_color: 0xffffff        # 高亮候选文字颜色
+    hilited_candidate_back_color: 0xfa3a0a        # 高亮候选背景颜色
+    hilited_candidate_shadow_color: 0x00000000    # 高亮候选背景块阴影颜色
+    # hilited_candidate_border_color: 0xe0e0e0    # 高亮候选边框颜色
+    # hilited_label_color: 0x000000               # 高亮候选的标签颜色
+    # hilited_mark_color: 0x000000                # 高亮候选前的标记颜色
+    # hilited_comment_text_color: 0x000000        # 高亮候选的注释颜色
+    candidate_text_color: 0x000000                # 非高亮候选文字颜色
+    candidate_back_color: 0xeceeee                # 非高亮候选背景颜色
+    candidate_shadow_color: 0x00000000            # 非高亮候选背景块阴影颜色
+    # candidate_border_color: 0xe0e0e0            # 非高亮候选的边框颜色
+    # nextpage_color: 0x00000000                  # inline_preedit: false 翻页箭头颜色：下一页；不设置则不显示箭头
+    # prevpage_color: 0x00000000                  # inline_preedit: false 翻页箭头颜色：上一页；不设置则不显示箭头
 
 ```
 
-`preset_color_schemes` 節點下的 `scheme_name` 是該配色方案的真實名稱，用於配置文件中指定方案。`scheme_name` 節點下的 `name` 為該方案的顯示名稱，用在小狼毫「輸入法設定」界面中。
+`preset_color_schemes` 节点下的 `scheme_name` 是该配色方案的真实名称，用于配置文件中指定方案。`scheme_name` 节点下的 `name` 为该方案的显示名称，用在小狼毫「输入法设定」界面中。
 
-示例配色方案：
+点击小狼毫「输入法设定」可以预览各种配色方案效果。想要自定义的配色方案在「输入法设定」中显示，可以：
 
-```yaml
-# weasel.custom.yaml
-patch:
-    "preset_color_schemes/NordLight":
-        author: Mirtle
-        color_format: rgba
-        back_color: 0xECEFF4
-        border_color: 0xECEFF4
-        candidate_back_color: 0xECEFF4
-        candidate_text_color: 0x2E3440
-        comment_text_color: 0xD08770
-        hilited_back_color: 0xEBCB8B
-        hilited_candidate_back_color: 0x8FBCBB
-        hilited_candidate_text_color: 0x2E3440
-        hilited_comment_text_color: 0xBF616A
-        hilited_label_color: 0x2E3440c8
-        hilited_mark_color: 0xBF616A
-        hilited_text_color: 0x000000
-        label_color: 0x2E3440b4
-        name: "Nord 淺色/ Nord light"
-        text_color: 0x2E3440
-```
+1. 在小狼毫用户目录新建 preview 文件夹；
+2. 为将自定义配色方案创建截图，推荐尺寸为宽:高 = 155:216；
+3. 将自定义皮肤的截图重命名为 `color_scheme_<scheme_name>.png` 放入此文件夹。
 
-點擊小狼毫「輸入法設定」可以預覽各種配色方案效果。想要自定義的配色方案在「輸入法設定」中顯示，可以：
+您也可以使用在线配色设计：
 
-1. 在小狼毫用户目錄新建 preview 文件夾；
-2. 為將自定義配色方案創建截圖，推薦尺寸為寬:高 = 155:216；
-3. 將自定義皮膚的截圖重命名為 `color_scheme_<scheme_name>.png` 放入此文件夾。比如説，在上面的例子中我需要將截圖命名為 `color_scheme_NordLight.png`。
+- [RIME 西米](https://fxliang.github.io/RimeSeeMe/)
+- [润笔](https://pdog18.github.io/rime-soak/#/theme)
 
-## 應用設置（app_options）
+## 应用设置（app_options）
 
 ```yaml
 # weasel.yaml
 app_options:
-  appname1.exe:
-    ascii_mode: true # 英文模式
-  appname2.exe:
-    ascii_mode: false # 非英文模式
+  cmd.exe:                                 # 带 .exe 的进程名：Weasel 15.0 及之前版本须小写; PR #1049 合并后释出的版本大小写不敏感
+    ascii_mode: true                       # 英文模式
+  conhost.exe:
+    ascii_mode: true
+  firefox.exe:
+    inline_preedit: true                   # 行内显示预编辑区
+  gvim.exe:
+    ascii_mode: true
+    vim_mode: true                         # vim 模式, Esc <C-c> <C-[> 切换到 ascii 状态
 ```
 
-`app_options` 下子節點填入應用的小寫進程名，如 `notepad.exe`、`winword.exe`。以下配置設定打開任務管理器時，ASCII 模式打開，打開 Keypirinha 時，ASCII 模式關閉：
+`app_options` 中写进程名，Weasel 15.0 及之前版本须小写，PR #1049 合并后释出的版本大小写不敏感。
 
-```yaml
-# weasel.custom.yaml
-patch:
-  app_options:
-    taskmgr.exe: {ascii_mode: true}
-    keypirinha.exe: {ascii_mode: false}
-```
+小狼毫支持的三个选项的功能为：
 
-## 示例
-
-一個定製文件的例子如下：
-
-```yaml
-patch:
-  style:
-    display_tray_icon: false
-    enhanced_position: false
-    font_face: "微軟雅黑"
-    font_point: 14
-    horizontal: true
-    inline_preedit: true
-    preedit_type: composition
-    layout:
-      min_width: 9
-      min_height: 9
-      border: 3
-      border_width: 2
-      margin_x: 5
-      margin_y: 6
-      spacing: 6
-      candidate_spacing: 5
-      hilite_spacing: 10
-      hilite_padding: 2
-      corner_radius: 10
-      round_corner: 5
-      shadow_radius: 5
-      shadow_offset_x: 3
-      shadow_offset_y: 3
-    color_scheme: sdlight
-
-  preset_color_schemes:
-    sdlight:
-      name: "Simple Design Light"
-      text_color: 0x424242
-      back_color: 0xFFFFFF
-      border_color: 0x00FFFFFF
-      shadow_color: 0xAA000000
-      hilited_text_color: 0x999999
-      hilited_back_color: 0xD75A22
-      hilited_candidate_text_color: 0xFFFFFF
-      hilited_candidate_back_color: 0xD75A22
-```
+| 选项              | 值              | 说明                                   |
+| ----------------- | --------------- | -------------------------------------- |
+| `ascii_mode`      | `true`; `false` | 英文模式                               |
+| `inline_preedit ` | `true`; `false` | 行内显示预编辑区                       |
+| `vim_mode`        | `true`; `false` | vim 模式, Esc <C-c> <C-[> 切换到 ascii |
