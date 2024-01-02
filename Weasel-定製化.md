@@ -158,7 +158,7 @@ font_face: "Segoe UI Emoji, LXGW Wenkai Narrow"
 
 以上代码为全局字符设定了两个字体：Segoe UI Emoji 和 LXGW Wenkai Narrow。譬如，小狼毫需要显示字符 `😄`，该字符可以用第一个指定的字体 Segoe UI Emoji 显示，因而 `😄` 便会使用该字体；当小狼毫需要显示字符 `笑` 时，该字符不可以用字体 Segoe UI Emoji 显示，小狼毫便会用 LXGW Wenkai Narrow 字体显示该字符。
 
-关于字体设定更加详细的解释，可以参看 Wiki 中的 [字体设定](字体设定) 页面。
+关于字体设定更加详细的解释，可以参看 Wiki 中的 [字体设定](字體設定) 页面。
 
 ### 窗口
 
@@ -307,7 +307,7 @@ style:
 | `corner_radius`                         | integer                                                      | 候选窗口圆角半径                                             |
 | `round_corner`                          | integer                                                      | 候选背景色块圆角半径，别名 `hilited_corner_radius`           |
 
-## 预定义配色方案（preset_color_schemes）
+## 预定义配色方案
 
 ```yaml
 # weasel.yaml
@@ -354,7 +354,7 @@ preset_color_schemes:
 - [RIME 西米](https://fxliang.github.io/RimeSeeMe/)
 - [润笔](https://pdog18.github.io/rime-soak/#/theme)
 
-## 应用设置（app_options）
+## 应用设置
 
 ```yaml
 # weasel.yaml
