@@ -4,7 +4,7 @@ Weasel（小狼毫）是 Rime 输入法引擎的 Windows 平台发行版。您�
 
 而如果您需要定制 Weasel 的候选窗口布局、字体、颜色等 Weasel 独有的样式或行为，本页面可以提供额外的指导与参考。
 
-# 如何定制
+## 如何定制
 
 > TL;DR：
 >
@@ -16,7 +16,7 @@ Weasel 的大部分独有行为都由 `weasel.yaml` 文件控制。您可以在 
 
 因而，一般推荐以补丁的方式进行自定义。
 
-首先定位到小狼毫用户目录  `%AppData%\Rime`：
+首先定位到小狼毫用户目录 `%AppData%\Rime`：
 
 - 在开始菜单搜索 `【小狼毫】用户文件夹】`，或者
 - 右键小狼毫图标，选择 `用户文件夹`
@@ -87,11 +87,11 @@ patch:
 
 > Tips: 您如果认为自定义没有生效或有异常，可以定位到用户文件夹的 `build` 目录，找到生成的 `weasel.yaml`，检查其是否符合预期。
 
-# Weasel.yaml
+## Weasel.yaml
 
 Weasel 还有更多可以定制的行为，如下是对每一项条目的具体解释
 
-## 通知及全局 ASCII 模式
+### 通知及全局 ASCII 模式
 
 ```yaml
 # weasel.yaml
@@ -102,15 +102,15 @@ global_ascii: false
 
 | 选项                      | 值              | 说明                                           |
 | ------------------------- | --------------- | ---------------------------------------------- |
-| `show_notifications`      | `true`; `false` | 是否显示状态变化（方案内的开头 option ）的通知 |
+| `show_notifications`      | `true`; `false` | 是否显示状态变化（方案内的开头 option）的通知 |
 | `show_notifications_time` | integer         | 通知显示的时间，单位 ms                        |
 | `global_ascii`            | `true`; `false` | 切换为 ascii 模式时，是否影响所有窗口          |
 
-## 样式
+### 样式
 
 `style` 节点下的选项控制小狼毫的各种呈现效果，如候选框位置、圆角、字体、布局等。
 
-### 配色方案
+#### 配色方案
 
 ```yaml
 style:
@@ -124,7 +124,7 @@ style:
 
 > 此处指定的是适用于所有方案的配色，其优先级低于在特定输入方案中定义的 'style/color_schemes'。例如，在 `weasel.custom.yaml` 指定 `"style/color_schemes": google`；同时在 `98wubi.schema.custom.yaml` 中指定 `"style/color_schemes": youtube`。当使用其他方案时，配色为 google，当切换为 98wubi 输入方案时，配色仍将会是 youtube。
 
-### 字体
+#### 字体
 
 ```yaml
 # weasel.yaml
@@ -139,16 +139,16 @@ style:
 
 | 选项                 | 值                       | 说明     |
 | -------------------- | ------------------------ | -------- |
-| `font_face`          | 字体1,字体2...           | 全局字体 |
-| `label_font_face`    | 字体1,字体2...           | 标签字体 |
-| `comment_font_face`  | 字体1,字体2...           | 注释字体 |
-| `font_point`         | integer( `14`, `28` ...) | 全局字号 |
+| `font_face`          | 字体 1,字体 2…           | 全局字体 |
+| `label_font_face`    | 字体 1,字体 2…           | 标签字体 |
+| `comment_font_face`  | 字体 1,字体 2…           | 注释字体 |
+| `font_point`         | integer( `14`, `28` …) | 全局字号 |
 | `label_font_point`   | integer                  | 标签字号 |
 | `comment_font_point` | integer                  | 注释字号 |
 
 你可以分别指定全局字符，标签字符和注释字符的字体。每个字体条目都支持同时指定多个字体，字体间之间用逗号分隔。当某个字符用首位字体无法呈现时，会顺位使用第二个指定的字体呈现，以此类推。指定字体的格式为：
 
-`字体1[:起始码位:结束码位:字重:字形][,字体2 ...]`
+`字体1[:起始码位:结束码位:字重:字形][,字体2 …]`
 
 例如：
 
@@ -160,7 +160,7 @@ font_face: "Segoe UI Emoji, LXGW Wenkai Narrow"
 
 关于字体设定更加详细的解释，可以参看 Wiki 中的 [字体设定](字體設定) 页面。
 
-### 窗口
+#### 窗口
 
 ```yaml
 # weasel.yaml
@@ -198,7 +198,7 @@ style:
 
 ![image](https://github.com/rime/weasel/assets/76689045/63864a8a-5b58-4f11-9dc0-6c1d7000ebca)
 
-### 预编辑区
+#### 预编辑区
 
 ```yaml
 # weasel.yaml
@@ -210,7 +210,7 @@ style:
 | 选项             | 值                                                           | 说明                   |
 | ---------------- | ------------------------------------------------------------ | ---------------------- |
 | `inline_preedit` | `true`; `false`                                              | 是否在行内显示预编辑区 |
-| `preedit_type`   | `composition`（编码）；`preview`（高亮候选）；`preview_all`（全部候选） | 预编辑区显示内容       |
+| `preedit_type`   | `composition`（编码）；`preview`（高亮候选）；`preview_all`（全部候选）| 预编辑区显示内容       |
 
 效果预览：
 
@@ -230,11 +230,11 @@ style:
 
 ![image](https://github.com/rime/weasel/assets/76689045/81732801-d634-4419-b8ef-d4650020ded8)
 
-### 其他选项
+#### 其他选项
 
 ```yaml
 style:
- label_format: "%s"
+  label_format: "%s"
   mark_text: ""
   ascii_tip_follow_cursor: false
   enhanced_position: false
@@ -248,7 +248,7 @@ style:
 
 | 选项                          | 值                                                           | 说明                                                         |
 | ----------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| `label_format`                | string                                                       | 标签字符，例如 `%s.` 的效果为 1. 2. 3. ....                  |
+| `label_format`                | string                                                       | 标签字符，例如 `%s.` 的效果为 1. 2. 3…..                  |
 | `mark_text`                   | string                                                       | 标记字符，显示在选中的候选标签前，需要在配色方案中指定颜色；如该项为空字符串 "" 而配色方案中 hilited_mark_color 非透明色，则显示 Windows 11 输入法风格标记 |
 | `ascii_tip_follow_cursor`     | `true`; `false`                                              | 切换 ASCII 模式时，提示跟随鼠标，而非输入光标                |
 | `enhanced_position`           | `true`; `false`                                              | 无法定位候选框时，在窗口左上角显示候选框                     |
@@ -256,10 +256,10 @@ style:
 | `antialias_mode`              | `default`；`force_dword`；`cleartype`；`grayscale`；`aliased` | 次像素反锯齿设定                                             |
 | `candidate_abbreviate_length` | integer                                                      | 候选项略写，超过此数字则用省略号代替。设置为 0 则不启用此功能 |
 | `mouse_hover_ms`              | integer                                                      | 鼠标悬停选词响应时间（ms），设置为 0 时禁用该功能            |
-| `paging_on_scroll`            | `true`; `false`                                              | 在候选窗口上滑动滚轮的行为：true（翻页）；false （选中下一个候选） |
+| `paging_on_scroll`            | `true`; `false`                                              | 在候选窗口上滑动滚轮的行为：true（翻页）；false（选中下一个候选）|
 | `click_to_capture`            | `true`; `false`                                              | 鼠标点击候选项，创建截图                                     |
 
-### 布局
+#### 布局
 
 以下选项在 `style/layout:` 中：
 
@@ -294,7 +294,7 @@ style:
 | `align_type`                            | `top` ; `center` ; `bottom`                                  | 标签、候选文字、注解文字之间的相对对齐方式                   |
 | `max_height` & `max_width`              | integer                                                      | 候选框最大高度、宽度。超过设定值会尝试自动折叠，设置为 0 不启用此功能 |
 | `min_height` & `min_width`              | integer                                                      | 候选框最小高度、宽度                                         |
-| `type`                                  | `horizontal`（横向）；`vertical`（竖直） ; `vertical_text`（文本竖直） ; `vertical+fullscreen`（竖向全屏） ; `horizontal+fullscreen`（横向全拼） | 布局类型；功能近似 style 下的窗口控制选项                    |
+| `type`                                  | `horizontal`（横向）；`vertical`（竖直）; `vertical_text`（文本竖直）; `vertical+fullscreen`（竖向全屏）; `horizontal+fullscreen`（横向全拼）| 布局类型；功能近似 style 下的窗口控制选项                    |
 | `border_width`                          | integer                                                      | 边框宽度，别名 `border`                                      |
 | `margin_x` & `margin_y`                 | integer                                                      | 主体元素和候选框的左右、上下边距，为负值时，不显示候选框     |
 | `spacing`                               | integer                                                      | inline_preedit 为 false 时，编码区域和候选区域的间距         |
@@ -307,7 +307,7 @@ style:
 | `corner_radius`                         | integer                                                      | 候选窗口圆角半径                                             |
 | `round_corner`                          | integer                                                      | 候选背景色块圆角半径，别名 `hilited_corner_radius`           |
 
-## 预定义配色方案
+### 预定义配色方案
 
 ```yaml
 # weasel.yaml
@@ -354,7 +354,7 @@ preset_color_schemes:
 
 关于配色方案的详细说明，请参考 [定制小狼毫配色](定制小狼毫配色) 页面。
 
-## 应用设置
+### 应用设置
 
 ```yaml
 # weasel.yaml
@@ -370,7 +370,7 @@ app_options:
     vim_mode: true
 ```
 
-`app_options` 中写进程名，Weasel 15.0 及之前版本须小写，PR #1049 合并后释出的版本大小写不敏感。
+`app_options` 中写进程名，Weasel 15.0 及之前版本须小写，PR # 1049 合并后释出的版本大小写不敏感。
 
 小狼毫支持的三个选项的功能为：
 
