@@ -343,16 +343,12 @@ preset_color_schemes:
 
 `preset_color_schemes` 节点下的 `scheme_name` 是该配色方案的真实名称，用于配置文件中指定方案。`scheme_name` 节点下的 `name` 为该方案的显示名称，用在小狼毫「输入法设定」界面中。
 
-点击小狼毫「输入法设定」可以预览各种配色方案效果。想要自定义的配色方案在「输入法设定」中显示，可以：
-
-1. 在小狼毫用户目录新建 preview 文件夹；
-2. 为将自定义配色方案创建截图，推荐尺寸为宽:高 = 155:216；
-3. 将自定义皮肤的截图重命名为 `color_scheme_<scheme_name>.png` 放入此文件夹。
-
 您也可以使用在线配色设计：
 
 - [RIME 西米](https://fxliang.github.io/RimeSeeMe/)
 - [润笔](https://pdog18.github.io/rime-soak/#/theme)
+
+关于配色方案的详细说明，请参考 [定制小狼毫配色](定制小狼毫配色) 页面。
 
 ## 应用设置
 
