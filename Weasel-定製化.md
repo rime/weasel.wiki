@@ -21,7 +21,7 @@ Weasel 的大部分独有行为都由 `weasel.yaml` 文件控制。您可以在 
 
 首先定位到小狼毫用户目录 `%AppData%\Rime`：
 
-- 在开始菜单搜索 `【小狼毫】用户文件夹】`，或者
+- 在开始菜单搜索 `【小狼毫】用户文件夹`，或者
 - 右键小狼毫图标，选择 `用户文件夹`
 
 找到 `weasel.custom.yaml` 文件，如果没有，请新建一个。用记事本或代码编辑器打开这份文件，其内容大致如下所示：
@@ -64,7 +64,7 @@ patch:
 - 设置系统为深色模式时的配色方案为 `aqua`，以及
 - 将预置的配色方案 `aqua` 的文字颜色修改为 `0xccaa88 `
 
-其他样式不做修改，那幺 `weasel.custom.yaml` 应当为：
+其他样式不做修改，那么 `weasel.custom.yaml` 应当为：
 
 ```yaml
 # weasel.custom.yaml
@@ -74,7 +74,7 @@ patch:
   "preset_color_schemes/aqua/text_color": 0xccaa88
 ```
 
-又如，我需要同时修改数个 `style` 节点下的条目，但又不想影响其他的设置，我可以这幺写：
+又如，我需要同时修改数个 `style` 节点下的条目，但又不想影响其他的设置，我可以这么写：
 
 ```yaml
 # weasel.custom.yaml
