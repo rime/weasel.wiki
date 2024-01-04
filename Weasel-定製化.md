@@ -14,7 +14,10 @@ Weasel（小狼毫）是 Rime 输入法引擎的 Windows 平台发行版。您�
 
 Weasel 的大部分独有行为都由 `weasel.yaml` 文件控制。您可以在 Weasl 安装目录（右键小狼毫图标，选择「程序文件夹」）的 `data` 文件夹中找到一份预置的 `weasel.yaml`。然而直接更改这份文件较为麻烦，并且软件更新会导致更改丢失。
 
-因而，一般推荐以补丁的方式进行自定义。
+> Tips：
+> 但是，您可以将此文件复制到小狼毫用户目录下。如此操作后，用户目录下的 `weasel.yaml` 将控制小狼毫此外观样式和行为。注意，复制后的文件 `config_version` 值需要大于等于预置版本的值。
+
+一般推荐以补丁的方式进行自定义。
 
 首先定位到小狼毫用户目录 `%AppData%\Rime`：
 
@@ -338,7 +341,6 @@ preset_color_schemes:
     # candidate_border_color: 0xe0e0e0            # 非高亮候选的边框颜色
     # nextpage_color: 0x00000000                  # inline_preedit: false 翻页箭头颜色：下一页；不设置则不显示箭头
     # prevpage_color: 0x00000000                  # inline_preedit: false 翻页箭头颜色：上一页；不设置则不显示箭头
-
 ```
 
 `preset_color_schemes` 节点下的 `scheme_name` 是该配色方案的真实名称，用于配置文件中指定方案。`scheme_name` 节点下的 `name` 为该方案的显示名称，用在小狼毫「输入法设定」界面中。
