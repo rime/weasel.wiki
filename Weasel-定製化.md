@@ -359,15 +359,15 @@ preset_color_schemes:
 ```yaml
 # weasel.yaml
 app_options:
-  cmd.exe:                                 # 带 .exe 的进程名：Weasel 15.0 及之前版本须小写; PR #1049 合并后释出的版本大小写不敏感
-    ascii_mode: true                       # 英文模式
+  cmd.exe:
+    ascii_mode: true
   conhost.exe:
     ascii_mode: true
   firefox.exe:
-    inline_preedit: true                   # 行内显示预编辑区
+    inline_preedit: true
   gvim.exe:
     ascii_mode: true
-    vim_mode: true                         # vim 模式, Esc <C-c> <C-[> 切换到 ascii 状态
+    vim_mode: true
 ```
 
 `app_options` 中写进程名，Weasel 15.0 及之前版本须小写，PR #1049 合并后释出的版本大小写不敏感。
