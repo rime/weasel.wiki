@@ -343,6 +343,10 @@ preset_color_schemes:
 
 `preset_color_schemes` 节点下的 `scheme_name` 是该配色方案的真实名称，用于配置文件中指定方案。`scheme_name` 节点下的 `name` 为该方案的显示名称，用在小狼毫「输入法设定」界面中。
 
+各个选项的含义图示如下：
+
+![小狼毫皮肤](https://github.com/rime/weasel/assets/76689045/e029225c-2623-483f-83a7-579cde4666fe)
+
 您也可以使用在线配色设计：
 
 - [RIME 西米](https://fxliang.github.io/RimeSeeMe/)
