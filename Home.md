@@ -12,6 +12,8 @@
   - [预定义配色方案 preset_color_schemes](Weasel-定製化#预定义配色方案)
   - [应用设置 app_options](Weasel-定製化#应用设置)
 
+## [`weasel.yaml` Cheat Sheet](Weasel.yaml-Cheat-Sheet)
+
 ## [字體設定](字體設定)
 
 - [選項參數](字體設定#新增選項參數)
