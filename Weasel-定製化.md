@@ -98,14 +98,23 @@ Weasel 还有更多可以定制的行为，如下是对每一项条目的具体�
 
 ```yaml
 # weasel.yaml
-show_notifications: true
+show_notifications: true #默认true开启全部notifications，false则关闭全部notifications
+# 另外一种细节list设定方式，列表内容为方案中的options name, 或'schema'(作为方案名称显示用）
+# 可设定于weasel.custom.yaml,或方案patch中：默认调取全局设定，如方案中有专有设定则随方案设定工作
+#show_notifications:
+#  - ascii_mode
+#  - ascii_punct
+#  - full_shape
+#  - simplification
+#  - schema
+
 show_notifications_time: 1200
 global_ascii: false
 ```
 
 | 选项                      | 值              | 说明                                           |
 | ------------------------- | --------------- | ---------------------------------------------- |
-| `show_notifications`      | `true`; `false` | 是否显示状态变化（方案内的开头 option）的通知 |
+| `show_notifications`      | `true`; `false`;`list` | 是否显示状态变化（方案内的开头 option）的通知，部署信息不会受此项影响 |
 | `show_notifications_time` | integer         | 通知显示的时间，单位 ms                        |
 | `global_ascii`            | `true`; `false` | 切换为 ascii 模式时，是否影响所有窗口          |
 
