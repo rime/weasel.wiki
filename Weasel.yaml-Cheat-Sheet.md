@@ -18,7 +18,7 @@ app_options:
 # [End of <app_options>]
 
 # [global settings]
-show_notifications: true                   # 是否显示状态变化（方案内的开头 option ）的通知：true；false
+show_notifications: true                   # 是否显示状态变化（方案内的开头 option ）的通知：true；false；option_list
 show_notifications_time: 1200              # 通知显示的时间，单位 ms
 global_ascii: false                        # 切换为 ascii 模式时，是否影响所有窗口：true；false
 # [End of <global settings>]
