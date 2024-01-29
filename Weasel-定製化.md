@@ -98,15 +98,15 @@ Weasel 还有更多可以定制的行为，如下是对每一项条目的具体�
 
 ```yaml
 # weasel.yaml
-show_notifications: true #默认true开启全部notifications，false则关闭全部notifications
-# 另外一种细节list设定方式，列表内容为方案中的options name, 或'schema'(作为方案名称显示用）
-# 可设定于weasel.custom.yaml,或方案patch中：默认调取全局设定，如方案中有专有设定则随方案设定工作
-#show_notifications:
-#  - ascii_mode
-#  - ascii_punct
-#  - full_shape
-#  - simplification
-#  - schema
+show_notifications: true
+# 也可以使用 list 的设定方式，列表内容为方案中的 options name, 或 schema（作为方案名称显示用）
+# 可设定于 weasel.[custom.]yaml，或方案 patch 中：默认调取全局设定，如方案中有专有设定则随方案设定工作，示例如下
+# show_notifications:
+#   - ascii_mode
+#   - ascii_punct
+#   - full_shape
+#   - simplification
+#   - schema
 
 show_notifications_time: 1200
 global_ascii: false
@@ -114,7 +114,7 @@ global_ascii: false
 
 | 选项                      | 值              | 说明                                           |
 | ------------------------- | --------------- | ---------------------------------------------- |
-| `show_notifications`      | `true`; `false`;`list` | 是否显示状态变化（方案内的开头 option）的通知，部署信息不会受此项影响 |
+| `show_notifications`      | `true`（开启全部）; `false`（关闭全部）;`list`（方案中的 options name 和 schema ） | 显示状态变化（方案内的开头 option）的通知，部署信息不会受此项影响。 |
 | `show_notifications_time` | integer         | 通知显示的时间，单位 ms                        |
 | `global_ascii`            | `true`; `false` | 切换为 ascii 模式时，是否影响所有窗口          |
 
@@ -126,7 +126,7 @@ global_ascii: false
 
 ```yaml
 style:
-  color_schemes: <scheme_name>
+  color_scheme: <scheme_name>
   color_scheme_dark: <scheme_name>
 ```
 
@@ -134,7 +134,7 @@ style:
 
 你也可以使用小狼毫「输入法设定」功能指定配色方案。
 
-> 此处指定的是适用于所有方案的配色，其优先级低于在特定输入方案中定义的 'style/color_schemes'。例如，在 `weasel.custom.yaml` 指定 `"style/color_schemes": google`；同时在 `98wubi.schema.custom.yaml` 中指定 `"style/color_schemes": youtube`。当使用其他方案时，配色为 google，当切换为 98wubi 输入方案时，配色仍将会是 youtube。
+> 此处指定的是适用于所有方案的配色，其优先级低于在特定输入方案中定义的 'style/color_scheme'。例如，在 `weasel.custom.yaml` 指定 `"style/color_scheme": google`；同时在 `98wubi.schema.custom.yaml` 中指定 `"style/color_scheme": youtube`。当使用其他方案时，配色为 google，当切换为 98wubi 输入方案时，配色仍将会是 youtube。
 
 #### 字体
 
