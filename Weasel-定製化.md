@@ -134,7 +134,7 @@ style:
 
 你也可以使用小狼毫「输入法设定」功能指定配色方案。
 
-> 此处指定的是适用于所有方案的配色，其优先级低于在特定输入方案中定义的 'style/color_scheme'。例如，在 `weasel.custom.yaml` 指定 `"style/color_scheme": google`；同时在 `98wubi.schema.custom.yaml` 中指定 `"style/color_scheme": youtube`。当使用其他方案时，配色为 google，当切换为 98wubi 输入方案时，配色仍将会是 youtube。
+> 此处指定的是适用于所有方案的配色，其优先级低于在特定输入方案中定义的 'style/color_scheme'。例如，在 `weasel.custom.yaml` 指定 `"style/color_scheme": google`；同时在 `98wubi.custom.yaml` 中指定 `"style/color_scheme": youtube`。当使用其他方案时，配色为 google，当切换为 98wubi 输入方案时，配色仍将会是 youtube。
 
 #### 字体
 
