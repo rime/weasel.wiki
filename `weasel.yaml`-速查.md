@@ -10,15 +10,14 @@ app_options:
   cmd.exe:               # 带 .exe 的进程名：Weasel 15.0 及之前版本须小写; PR #1049 合并后释出的版本大小写不敏感
     ascii_mode: true     # 英文模式
   firefox.exe:
-    ascii_mode: false    # 非英文模式
     inline_preedit: true # 行内显示预编辑区 refer <https://github.com/rime/weasel/issues/946>
   nvim-qt.exe:
     ascii_mode: true
-    vim_mode: true       # vim 模式, Esc <C-c> <C-[> 切换到ascii状态
+    vim_mode: true       # vim 模式, Esc <C-c> <C-[> 切换到 ascii 状态
 # [End of <app_options>]
 
 # [global settings]
-show_notifications: true                   # 是否显示状态变化（方案内的开头 option ）的通知：true；false；option_list
+show_notifications: true                   # 是否显示状态变化的通知：true；false；option_list（方案内的开头 option name）
 show_notifications_time: 1200              # 通知显示的时间，单位 ms
 global_ascii: false                        # 切换为 ascii 模式时，是否影响所有窗口：true；false
 # [End of <global settings>]
@@ -47,8 +46,8 @@ style:
   vertical_text_with_wrap: false           # 文本竖排模式下，自动换行：true；false
   vertical_auto_reverse: false             # 文本竖排模式下，候选窗口位于光标上方时倒序排列：true；false
   
-  label_format: "%s."                      # 标签字符：例如 %s. 效果为 1. 2. 3. ....
-  mark_text: ""                            # 标记字符，显示在选中的候选标签前，需要在配色方案中指定颜色；如该项为空字符串 "" 而配色方案中 hilited_mark_color 非透明色，则显示 Windows 11 输入法风格标记
+  label_format: "%s."                      # 标签字符：例如 %s. -> 1. 2. 3. | %s: -> 1: 2: 3:
+  mark_text: ""                            # 标记字符，显示在选中的候选标签前，需要在配色方案中指定颜色；如该项为空字符串 "" 而配色方案中 hilited_mark_color 非透明色，则显示类似 Windows 11 输入法的标记
   ascii_tip_follow_cursor: false           # 切换 ASCII 模式时，提示跟随鼠标，而非输入光标
   enhanced_position: false                 # 无法定位候选框时，在窗口左上角显示候选框：true；false
   display_tray_icon: false                 # 托盘显示独立于语言栏的额外图标：true；false
