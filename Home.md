@@ -36,3 +36,10 @@
 
 - [自定义图标](为特定输入方案定制外观#自定义图标)
 - [自定义样式](为特定输入方案定制外观#自定义样式)
+
+## [示例](示例)
+
+- [竖排 天圆地方](https://github.com/rime/weasel/wiki/%E7%A4%BA%E4%BE%8B#%E7%AB%96%E6%8E%92-%E5%A4%A9%E5%9C%86%E5%9C%B0%E6%96%B9)
+- [横排 天圆地方](https://github.com/rime/weasel/wiki/%E7%A4%BA%E4%BE%8B#%E6%A8%AA%E6%8E%92-%E5%A4%A9%E5%9C%86%E5%9C%B0%E6%96%B9)
+- [Windows 11 风格](https://github.com/rime/weasel/wiki/%E7%A4%BA%E4%BE%8B#windows-11-%E9%A3%8E%E6%A0%BC)
+- [微信输入法风格](https://github.com/rime/weasel/wiki/%E7%A4%BA%E4%BE%8B#%E5%BE%AE%E4%BF%A1%E8%BE%93%E5%85%A5%E6%B3%95%E9%A3%8E%E6%A0%BC)
