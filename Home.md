@@ -1,4 +1,4 @@
-## [Weasel 定制化](Weasel-定製化)
+## [Weasel 定制化](Weasel-定制化)
 
 - [如何定制](Weasel-定製化#如何定制)
 - [Weasel.yaml 速查](Weasel-定製化#weaselyaml)
