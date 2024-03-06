@@ -98,6 +98,7 @@ Weasel 还有更多可以定制的行为，如下是对每一项条目的具体�
 
 ```yaml
 # weasel.yaml
+
 show_notifications: true
 # 也可以使用 list 的设定方式，列表内容为方案中的 options name, 或 schema（作为方案名称显示用）
 # 可设定于 weasel.[custom.]yaml，或方案 patch 中：默认调取全局设定，如方案中有专有设定则随方案设定工作，示例如下
@@ -160,15 +161,17 @@ style:
 
 你可以分别指定全局字符，标签字符和注释字符的字体。每个字体条目都支持同时指定多个字体，字体间之间用逗号分隔。当某个字符用首位字体无法呈现时，会顺位使用第二个指定的字体呈现，以此类推。指定字体的格式为：
 
-`字体1[:起始码位:结束码位:字重:字形][,字体2 …]`
+```
+字体甲 [:[起始码位]] [:结束码位] [: 字重] [: 字形] [, 字体乙 ... ]
+```
 
 例如：
 
 ```yaml
-font_face: "Segoe UI Emoji, LXGW Wenkai Narrow"
+font_face: "Segoe UI Emoji:30:39, 霞鹜文楷:bold, 更纱黑体 SC:Semibold:Italic, Segoe UI Emoji"
 ```
 
-以上代码为全局字符设定了两个字体：Segoe UI Emoji 和 LXGW Wenkai Narrow。譬如，小狼毫需要显示字符 `😄`，该字符可以用第一个指定的字体 Segoe UI Emoji 显示，因而 `😄` 便会使用该字体；当小狼毫需要显示字符 `笑` 时，该字符不可以用字体 Segoe UI Emoji 显示，小狼毫便会用 LXGW Wenkai Narrow 字体显示该字符。
+文字将顺位由：Segoe UI Emoji（仅渲染 `0-9`）-> 霞鹜文楷（**粗体**）-> 更纱黑体 SC（**中粗**，_斜体_）-> Segoe UI Emoji 呈现。
 
 关于字体设定更加详细的解释，可以参看 Wiki 中的 [字体设定](字體設定) 页面。
 
