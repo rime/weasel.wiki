@@ -168,10 +168,10 @@ style:
 例如：
 
 ```yaml
-font_face: "Segoe UI Emoji:30:39, 霞鹜文楷:bold, 更纱黑体 SC:Semibold:Italic, Segoe UI Emoji"
+font_face: "Segoe UI Emoji:30:39, LXGW WenKai:Bold, SF Pro, Segoe UI Emoji"
 ```
 
-文字将顺位由：Segoe UI Emoji（仅渲染 `0-9`）-> 霞鹜文楷（**粗体**）-> 更纱黑体 SC（**中粗**，_斜体_）-> Segoe UI Emoji 呈现。
+元素内容将顺位由：Segoe UI Emoji（仅渲染 `0-9`）-> LXGW WenKai（**粗体**）-> SF Pro -> Segoe UI Emoji 呈现。
 
 关于字体设定更加详细的解释，可以参看 Wiki 中的 [字体设定](字體設定) 页面。
 
