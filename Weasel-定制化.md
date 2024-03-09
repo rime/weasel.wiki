@@ -6,7 +6,7 @@ Weasel（小狼毫）是 Rime 输入法引擎的 Windows 平台发行版。您�
 
 ## 如何定制
 
-> TL;DR：
+> [!TIP]
 >
 > 1. 打开小狼毫用户文件夹，找到 `weasel.custom.yaml` 文件，如果没有，则新建一个；
 > 2. 按特定规则编辑 `weasel.custom.yaml`，记得保存更改；
@@ -14,7 +14,7 @@ Weasel（小狼毫）是 Rime 输入法引擎的 Windows 平台发行版。您�
 
 Weasel 的大部分独有行为都由 `weasel.yaml` 文件控制。您可以在 Weasl 安装目录（右键小狼毫图标，选择「程序文件夹」）的 `data` 文件夹中找到一份预置的 `weasel.yaml`。然而直接更改这份文件较为麻烦，并且软件更新会导致更改丢失。
 
-> Tips：
+> [!TIP]
 > 但是，您可以将此文件复制到小狼毫用户目录下。如此操作后，用户目录下的 `weasel.yaml` 将控制小狼毫此外观样式和行为。注意，复制后的文件 `config_version` 值需要大于等于预置版本的值。
 
 一般推荐以补丁的方式进行自定义。
@@ -88,7 +88,8 @@ patch:
 
 修改完毕，并保存后，从菜单选择「重新部署」，才能让定制生效。
 
-> Tips: 您如果认为自定义没有生效或有异常，可以定位到用户文件夹的 `build` 目录，找到生成的 `weasel.yaml`，检查其是否符合预期。
+> [!TIP]
+> 您如果认为自定义没有生效或有异常，可以定位到用户文件夹的 `build` 目录，找到生成的 `weasel.yaml`，检查其是否符合预期。
 
 ## Weasel.yaml
 
@@ -135,7 +136,10 @@ style:
 
 你也可以使用小狼毫「输入法设定」功能指定配色方案。
 
-> 此处指定的是适用于所有方案的配色，其优先级低于在特定输入方案中定义的 'style/color_scheme'。例如，在 `weasel.custom.yaml` 指定 `"style/color_scheme": google`；同时在 `98wubi.custom.yaml` 中指定 `"style/color_scheme": youtube`。当使用其他方案时，配色为 google，当切换为 98wubi 输入方案时，配色仍将会是 youtube。
+> [!NOTE] 
+> 此处指定的是适用于所有方案的配色，其优先级低于在特定输入方案中定义的 'style/color_scheme'。
+> 
+> 例如，在 `weasel.custom.yaml` 指定 `"style/color_scheme": google`；同时在 `98wubi.custom.yaml` 中指定 `"style/color_scheme": youtube`。当使用其他方案时，配色为 google，当切换为 98wubi 输入方案时，配色仍将会是 youtube。
 
 #### 字体
 
