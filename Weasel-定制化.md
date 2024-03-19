@@ -172,10 +172,10 @@ style:
 例如：
 
 ```yaml
-font_face: "Segoe UI Emoji:30:39, LXGW WenKai:Bold, SF Pro, Segoe UI Emoji"
+font_face: "Segoe UI Emoji:30:39:Bold, LXGW WenKai, SF Pro, Segoe UI Emoji"
 ```
-
-元素内容将顺位由：Segoe UI Emoji（仅渲染 `0-9`）-> LXGW WenKai（**粗体**）-> SF Pro -> Segoe UI Emoji 呈现。
+字形和字重，只取识别到和第一个有效设定，并不能每个字体分别设定，建议字形和字重在第一个字体中设置
+元素内容将顺位由：Segoe UI Emoji（仅渲染 `0-9`）-> LXGW WenKai-> SF Pro -> Segoe UI Emoji 呈现，本例子中字重将按Bold显示
 
 关于字体设定更加详细的解释，可以参看 Wiki 中的 [字体设定](字體設定) 页面。
 
