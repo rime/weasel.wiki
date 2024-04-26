@@ -174,9 +174,9 @@ style:
 ```yaml
 font_face: "Segoe UI Emoji:30:39:Bold, LXGW WenKai, SF Pro, Segoe UI Emoji"
 ```
-字形和字重，只取识别到和第一个有效设定，并不能每个字体分别设定，建议字形和字重在第一个字体中设置
+元素内容将顺位由：Segoe UI Emoji（仅渲染 `0-9`）-> LXGW WenKai-> SF Pro -> Segoe UI Emoji 呈现，本例子中字重将按 Bold 显示。
 
-元素内容将顺位由：Segoe UI Emoji（仅渲染 `0-9`）-> LXGW WenKai-> SF Pro -> Segoe UI Emoji 呈现，本例子中字重将按Bold显示
+字形和字重，只取识别到和第一个有效设定，不能每个字体分别设定，建议字形和字重在第一个字体中设置。
 
 关于字体设定更加详细的解释，可以参看 Wiki 中的 [字体设定](字體設定) 页面。
 
@@ -261,22 +261,24 @@ style:
   display_tray_icon: false
   antialias_mode: default
   candidate_abbreviate_length: 0
-  mouse_hover_ms: 0
+  # mouse_hover_ms: 0 # 弃用
+  hover_type: none
   paging_on_scroll: true
   click_to_capture: false
 ```
 
 | 选项                          | 值                                                           | 说明                                                         |
 | ----------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| `label_format`                | string                                                       | 标签字符，例如 `%s.` 的效果为 1. 2. 3…..                  |
+| `label_format`                | string                                                       | 标签字符，例如 `%s.` 的效果为 1. 2. 3…..                     |
 | `mark_text`                   | string                                                       | 标记字符，显示在选中的候选标签前，需要在配色方案中指定颜色；如该项为空字符串 "" 而配色方案中 hilited_mark_color 非透明色，则显示 Windows 11 输入法风格标记 |
 | `ascii_tip_follow_cursor`     | `true`; `false`                                              | 切换 ASCII 模式时，提示跟随鼠标，而非输入光标                |
 | `enhanced_position`           | `true`; `false`                                              | 无法定位候选框时，在窗口左上角显示候选框                     |
 | `display_tray_icon`           | `true`; `false`                                              | 托盘显示独立于语言栏的额外图标                               |
 | `antialias_mode`              | `default`；`force_dword`；`cleartype`；`grayscale`；`aliased` | 次像素反锯齿设定                                             |
 | `candidate_abbreviate_length` | integer                                                      | 候选项略写，超过此数字则用省略号代替。设置为 0 则不启用此功能 |
-| `mouse_hover_ms`              | integer                                                      | 鼠标悬停选词响应时间（ms），设置为 0 时禁用该功能            |
-| `paging_on_scroll`            | `true`; `false`                                              | 在候选窗口上滑动滚轮的行为：true（翻页）；false（选中下一个候选）|
+| ~~`mouse_hover_ms`~~          | ~~integer~~                                                  | ~~已弃用，鼠标悬停选词响应时间（ms），设置为 0 时禁用该功能~~ |
+| `hover_type`                  | `none`（无动作）；`hilite`（选中鼠标下的候选）；`semi_hilite`（高亮鼠标下的候选） | 鼠标在候选窗口悬停时的动作                                   |
+| `paging_on_scroll`            | `true`; `false`                                              | 在候选窗口上滑动滚轮的行为：true（翻页）；false（选中下一个候选） |
 | `click_to_capture`            | `true`; `false`                                              | 鼠标点击候选项，创建截图                                     |
 
 #### 布局
@@ -287,6 +289,8 @@ style:
 # weasel.yaml
 style:
   layout:
+    baseline: 0
+    linespacing: 0
     align_type: center
     max_height: 0
     max_width: 0
@@ -311,10 +315,12 @@ style:
 
 | 选项                                    | 值                                                           | 说明                                                         |
 | --------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| `baseline`                              | integer                                                      | 字号百分比，参考 <https://github.com/rime/weasel/pull/1177>  |
+| `linespacing`                           | integer                                                      | 字号百分比，参考 <https://github.com/rime/weasel/pull/1177>  |
 | `align_type`                            | `top` ; `center` ; `bottom`                                  | 标签、候选文字、注解文字之间的相对对齐方式                   |
 | `max_height` & `max_width`              | integer                                                      | 候选框最大高度、宽度。超过设定值会尝试自动折叠，设置为 0 不启用此功能 |
 | `min_height` & `min_width`              | integer                                                      | 候选框最小高度、宽度                                         |
-| `type`                                  | `horizontal`（横向）；`vertical`（竖直）; `vertical_text`（文本竖直）; `vertical+fullscreen`（竖向全屏）; `horizontal+fullscreen`（横向全拼）| 布局类型；功能近似 style 下的窗口控制选项                    |
+| `type`                                  | `horizontal`（横向）；`vertical`（竖直）; `vertical_text`（文本竖直）; `vertical+fullscreen`（竖向全屏）; `horizontal+fullscreen`（横向全拼） | 布局类型；功能近似 style 下的窗口控制选项                    |
 | `border_width`                          | integer                                                      | 边框宽度，别名 `border`                                      |
 | `margin_x` & `margin_y`                 | integer                                                      | 主体元素和候选框的左右、上下边距，为负值时，不显示候选框     |
 | `spacing`                               | integer                                                      | inline_preedit 为 false 时，编码区域和候选区域的间距         |
