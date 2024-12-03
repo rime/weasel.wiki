@@ -1,16 +1,1 @@
-```yaml
-customization:
-  distribution_code_name: Weasel
-  distribution_version: 0.16.3
-  generator: "Weasel::UIStyleSettings"
-  modified_time: "Mon Nov  4 19:21:05 2024"
-  rime_version: 1.11.2
-patch:
-  "preset_color_schemes/aqua/hilited_label_color": 0xffffff
-  "style/color_scheme": dark_temple
-  "style/comment_font_face": "Microsoft YaHei, 黑体字根"
-  "style/horizontal": true
-  "style/layout/corner_radius": 0
-  "style/layout/round_corner": 0
-  "style/inline_preedit": true
-```
+页面已转移，参见 [Weasel 定制化](https://github.com/rime/weasel/wiki/Weasel-%E5%AE%9A%E5%88%B6%E5%8C%96)
