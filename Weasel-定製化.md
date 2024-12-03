@@ -1,3 +1,4 @@
+```yaml
 customization:
   distribution_code_name: Weasel
   distribution_version: 0.16.3
@@ -12,3 +13,4 @@ patch:
   "style/layout/corner_radius": 0
   "style/layout/round_corner": 0
   "style/inline_preedit": true
+```
