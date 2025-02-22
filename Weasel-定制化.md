@@ -69,7 +69,7 @@ patch:
 ```yaml
 # weasel.custom.yaml
 patch:
-  "style/color_theme_dark": aqua
+  "style/color_scheme_dark": aqua
   "style/layout/round_corner": 8
   "preset_color_schemes/aqua/text_color": 0xccaa88
 ```
