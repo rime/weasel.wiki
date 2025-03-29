@@ -372,11 +372,6 @@ preset_color_schemes:
 
 ![小狼毫皮肤](https://github.com/rime/weasel/assets/76689045/e029225c-2623-483f-83a7-579cde4666fe)
 
-您也可以使用在线配色设计：
-
-- [RIME 西米](https://fxliang.github.io/RimeSeeMe/)
-- [润笔](https://pdog18.github.io/rime-soak/#/theme)
-
 关于配色方案的详细说明，请参考 [定制小狼毫配色](定制小狼毫配色) 页面。
 
 ### 应用设置
